@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+server.js
+
+# Secrets & local environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.env
+
+# Tooling, IDE & temporary caches
+.aistudio/
+.cache/
+.tmp/
+tmp/
+.DS_Store
+Thumbs.db
+*.local
+*.zip
+*.tar.gz
+*.tgz
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*

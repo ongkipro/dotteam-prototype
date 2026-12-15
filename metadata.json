@@ -1,0 +1,6 @@
+{
+  "name": "DotTeam A1B Design Prototype",
+  "description": "Interactive UI/UX prototype for DotTeam Workspace Overview (UI-01) and Project Directory (UI-02) with Owner/Member views, EN/ID localization, and responsive shell.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
