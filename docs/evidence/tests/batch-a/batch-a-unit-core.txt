@@ -1,0 +1,21 @@
+✔ Northstar Commerce calculates exact 50% verified progress from approved milestone points (2.670227ms)
+✔ Unknown progress project never invents a percentage when basis or baseline approval is missing (0.242588ms)
+✔ Recurring retainer evaluates period-based KPIs rather than one-time percentage (0.198032ms)
+✔ Role scope separates Owner full portfolio from Member participating team scope (0.283685ms)
+✔ sanitizeStateForRole clears restricted open project and modal state when switching Owner -> Member (0.534232ms)
+✔ Capability check gates project creation and validates permitted team without hardcoding production roles (0.64691ms)
+✔ getNextEligibleTask excludes done/canceled/backlog/unmet-dep tasks and prioritizes actionable over blocked and in_review (0.550137ms)
+✔ Legacy-fixture regression: shared getNextEligibleTask preserves exact original tsk_1..tsk_5 behavior (0.221363ms)
+✔ sortMilestonesByDate orders upcoming milestones strictly chronologically by dueIso (1.022197ms)
+✔ Project search, team filter, and health filter combine accurately (0.502098ms)
+✔ Portfolio summary dynamically reflects total projects and excludes unknown and retainer projects from average (0.488756ms)
+✔ EN and ID translation dictionaries have identical keys and required Indonesian hybrid phrases (0.454135ms)
+✔ Locale formatters produce valid EN and ID dates and numbers (21.783351ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.8699

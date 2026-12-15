@@ -1,0 +1,886 @@
+{
+  "schema_version": "1.0",
+  "module": "DotTeam Task & Work Studio V1",
+  "phase": "batch-a-implemented",
+  "generated_at": "2026-12-15",
+  "readiness_decision": "BATCH A READY FOR INDEPENDENT REVIEW",
+  "workspace": "/home/fantastico/Projects/dotteam-prototype",
+  "baseline_checkpoint": {
+    "path": "/home/fantastico/Projects/.checkpoints/dotteam-design-prototype-a1b-rev21-2026-12-15",
+    "archive_sha256": "07a52fc88b08ad2ac2d53672650fbc72a2427de1dbba85b979c9634f9b81bd30",
+    "manifest_sha256": "0364726f26cdade6d978f1cba8b18e94f9a391f4e845a4856af146ce2eb64498",
+    "prototype_html_sha256": "4a0aab0a96c1d180f4d519fa68dc3ff343cfbf66e514f1ac17b666e7049506ac"
+  },
+  "reference_assets": {
+    "source_pdf": "docs/references/task-work-v1/DotTeam-Task-Work-Studio-V1.pdf",
+    "source_pdf_sha256": "b549b0bf14a5b2d4e56bd7c1efb013f590168c2c3aa9f3b1f2172af71ee3a3dc",
+    "pages_txt": "docs/references/task-work-v1/pages.txt",
+    "pages_txt_sha256": "c7a4fa9353906c0c5383c6dc14f0c05ad2b25715bb0dff3c76fab733331c3bd0",
+    "png_directory": "references/task-work-v1/pages",
+    "png_resolution": "1920x1200",
+    "total_pages": 44,
+    "inspected_pages": 44,
+    "uninspectable_pages": []
+  },
+  "batch_definitions": {
+    "READ": "Reference architecture, fixture baseline, and acceptance contract (read & enforced across all batches)",
+    "Batch A": "My Work (UI-05), All Tasks, contextual Task Detail (UI-06), responsive & failure-state foundation",
+    "Batch B": "Task creation, assignment, priorities, inline edits, Kanban board, transition contract, and configurable table",
+    "Batch C": "Dependencies, blockers, evidence attachments, pinned submission, independent review queue, activity trail, reopen, and permission matrix",
+    "Batch D": "Week calendar, saved views, subtasks/checklist conversion, within/cross-project task relocation, and cancel/archive retention",
+    "Batch E": "Templates/cloning, typed custom fields, custom status labels, cross-department marketing, recurrence, bulk actions, AI agent draft, and workload/time candidates"
+  },
+  "summary_counts": {
+    "total": 44,
+    "inspected_verified": 44,
+    "by_batch": {
+      "READ": 4,
+      "Batch A": 6,
+      "Batch B": 8,
+      "Batch C": 12,
+      "Batch D": 6,
+      "Batch E": 8
+    },
+    "by_coverage": {
+      "READ_REFERENCED": 4,
+      "VERIFIED": 5,
+      "DEFERRED": 31,
+      "PARTIAL_READ_ONLY_IN_BATCH_A": 3,
+      "PARTIAL_BATCH_A": 1
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "png": "references/task-work-v1/pages/page-01.png",
+      "section": "VISUAL SPECIFICATION / FR-04",
+      "title": "Task & Work Studio V1",
+      "kind": "cover",
+      "batch": "READ",
+      "inspection_status": "VERIFIED",
+      "coverage": "READ_REFERENCED",
+      "prototype_overlap": "DEC-009 palette (#4F46E5, white canvas), Northstar 50/100 verified progress, Raka Pratama persona",
+      "conflicts_or_guardrails": [
+        "PDF storyboard cover; keep Rev 2.1 shell chrome rather than replicating demo cover frame"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-assembly.txt"
+      ],
+      "notes": "Cover frame establishing 44-page FR-04 Task & Work Studio V1 visual direction and 15 Dec 2026 baseline."
+    },
+    {
+      "page": 2,
+      "png": "references/task-work-v1/pages/page-02.png",
+      "section": "INFORMATION ARCHITECTURE",
+      "title": "One task record. Many ways to work.",
+      "kind": "architecture",
+      "batch": "READ",
+      "inspection_status": "VERIFIED",
+      "coverage": "READ_REFERENCED",
+      "prototype_overlap": "Aligns with single-source-of-truth DotTeamCore pattern",
+      "conflicts_or_guardrails": [
+        "Must eliminate separate state.memberTasks in favor of single canonical state.tasks store"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json"
+      ],
+      "notes": "Core IA contract: one stable task ID shared across My Work, All Tasks, Board, Table, Calendar, Saved Views, Detail, and Review Queue."
+    },
+    {
+      "page": 3,
+      "png": "references/task-work-v1/pages/page-03.png",
+      "section": "READING GUIDE / SYNTHETIC FIXTURE",
+      "title": "Explore the work lifecycle",
+      "kind": "fixture",
+      "batch": "READ",
+      "inspection_status": "VERIFIED",
+      "coverage": "READ_REFERENCED",
+      "prototype_overlap": "Same projects (Northstar 50/100, Karta, Sora) and personas (Raka, Nadia) as Rev 2.1",
+      "conflicts_or_guardrails": [
+        "8-task fixture (NSC-020..NSC-030, As of 15 Dec 2026) conflicts with Rev 2.1 5-task INITIAL_MEMBER_TASKS tested in dotteam-core.test.ts Test 7; reconcile via Option 1 or Option 2 before Batch A"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [
+        "docs/audits/FIXTURE-RECONCILIATION-REPORT.md",
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt"
+      ],
+      "notes": "Defines the canonical 8-task synthetic baseline (7 Raka, 1 Unassigned) and 6 canonical task statuses + orthogonal Blocked."
+    },
+    {
+      "page": 4,
+      "png": "references/task-work-v1/pages/page-04.png",
+      "section": "PERSONAL WORKSPACE / UI-05",
+      "title": "My Work: know what needs attention",
+      "kind": "screen",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "VERIFIED",
+      "prototype_overlap": "navMyWork & mobile tabWork already exist in Rev 2.1 sidebar/tabbar; overlaps UI-01 Member next-work queue",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF renders 2 solid primary indigo buttons (+ New task & Open blocked task); enforce single primary CTA per viewport",
+        "Guardrail: PDF shows 'Blocked' in status slot on NSC-021 row; always show canonical 'In Progress' + orthogonal 'Blocked' chip"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/01-1440-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/02-1440-member-my-work-id.png",
+        "docs/evidence/screenshots/batch-a/07-1024-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/08-768-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/10-390-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/12-320-member-my-work-id.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA1_myWorkGroupingAndNextAction"
+      ],
+      "notes": "Primary personal work screen grouped by Overdue / Today / Upcoming with KPI summary strip."
+    },
+    {
+      "page": 5,
+      "png": "references/task-work-v1/pages/page-05.png",
+      "section": "WORK VIEWS / LIST",
+      "title": "All Tasks: discover and act in scope",
+      "kind": "screen",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "VERIFIED",
+      "prototype_overlap": "Reuses Rev 2.1 Project Directory filter/search/list patterns and scoped visibility rules",
+      "conflicts_or_guardrails": [
+        "Keep Rev 2.1 sidebar and .proto-bar; add Owner-only BPT-012 task to test Member scope exclusion"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/03-1440-member-all-tasks-en.png",
+        "docs/evidence/screenshots/batch-a/06-1440-owner-all-tasks-bpt012-peek-en.png",
+        "docs/evidence/screenshots/batch-a/13-320-member-all-tasks-id.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA2_allTasksAndDetailPreservation",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA3_bpt012IsolationAndRoleSwitch"
+      ],
+      "notes": "Scoped list of all authorized tasks with search, filters, canonical status column, and separate Blocked indicator."
+    },
+    {
+      "page": 6,
+      "png": "references/task-work-v1/pages/page-06.png",
+      "section": "WORK VIEWS / KANBAN",
+      "title": "Board: move work, not just cards",
+      "kind": "screen",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Rev 2.1 card/badge tokens and local horizontal scrolling patterns",
+      "conflicts_or_guardrails": [
+        "Must provide keyboard/touch status menu parity alongside drag-and-drop; Blocked is a card chip, never a column"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "6 canonical status columns (Backlog, Ready, In progress, In review, Done, Canceled) with per-column counts."
+    },
+    {
+      "page": 7,
+      "png": "references/task-work-v1/pages/page-07.png",
+      "section": "WORK VIEWS / TRANSITION CONTRACT",
+      "title": "A drag action is a transition request",
+      "kind": "contract",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Extends DotTeamCore pure state-machine validation pattern",
+      "conflicts_or_guardrails": [
+        "Drag/drop and status menu MUST share one validateTransitionRequest() pure gate"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Rejects invalid transitions (blocked NSC-021 -> Done, unmet-dep NSC-026 -> In progress, unassigned -> Ready) without state corruption."
+    },
+    {
+      "page": 8,
+      "png": "references/task-work-v1/pages/page-08.png",
+      "section": "WORK VIEWS / CONFIGURABLE TABLE",
+      "title": "Task table: inline editing and columns",
+      "kind": "screen",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Rev 2.1 Attio-style table typography, .tabular numbers, and popover controls",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF shows 2 primary indigo buttons (+ New task & Save view settings); demote secondary trigger to .btn-secondary"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Configurable column toggles with inline priority/due/assignee editing and scoped row count."
+    },
+    {
+      "page": 9,
+      "png": "references/task-work-v1/pages/page-09.png",
+      "section": "WORK VIEWS / CALENDAR",
+      "title": "Calendar: dates from the same records",
+      "kind": "screen",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses formatLocaleDate and AS_OF_ISO = 2026-12-15",
+      "conflicts_or_guardrails": [
+        "Unscheduled tasks (NSC-030) must stay in Unscheduled rail, never placed on fabricated calendar dates"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Week grid (15-21 Dec 2026) paired with Overdue and Unscheduled side rail sourced from state.tasks."
+    },
+    {
+      "page": 10,
+      "png": "references/task-work-v1/pages/page-10.png",
+      "section": "WORK VIEWS / SAVED FILTERS",
+      "title": "Build a reusable task view",
+      "kind": "screen",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Extends Rev 2.1 filter preservation pattern across role switches",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF shows 2 primary indigo buttons (+ New task & Save personal view); enforce single primary CTA per viewport",
+        "Saved views store filter/sort/column definitions only and must always re-apply getVisibleTasks() authorization"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Reusable personal/scoped view builder storing criteria without bypassing permission checks."
+    },
+    {
+      "page": 11,
+      "png": "references/task-work-v1/pages/page-11.png",
+      "section": "EDIT / INLINE PROPERTIES",
+      "title": "Edit priority and date with an impact preview",
+      "kind": "interaction",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Rev 2.1 popover/form validation and toast feedback patterns",
+      "conflicts_or_guardrails": [
+        "Must track task.revision (r4 -> r5) and surface Save conflict on stale revision"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Inline priority and due-date editor showing optimistic revision increment and downstream advisory impact."
+    },
+    {
+      "page": 12,
+      "png": "references/task-work-v1/pages/page-12.png",
+      "section": "CREATE / QUICK CAPTURE",
+      "title": "Create a task in seconds",
+      "kind": "modal",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Rev 2.1 modal dialog, draft preservation, focus trap, and permitted-team validation",
+      "conflicts_or_guardrails": [
+        "New tasks always enter Backlog; backdrop dims background primary trigger so modal Create task is sole active primary CTA"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Fast scoped task capture modal validating project/team authority and preserving unsaved draft on error."
+    },
+    {
+      "page": 13,
+      "png": "references/task-work-v1/pages/page-13.png",
+      "section": "CREATE / DETAILED FORM",
+      "title": "Create or edit a complete task",
+      "kind": "form",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Rev 2.1 Create Project modal form tokens and error-state semantics",
+      "conflicts_or_guardrails": [
+        "Milestone link is optional and advisory; linking never verifies milestone progress"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Full task form supporting outcome, acceptance criteria, project, owning team, milestone link, priority, and due date."
+    },
+    {
+      "page": 14,
+      "png": "references/task-work-v1/pages/page-14.png",
+      "section": "CREATE / TRIAGE RESULT",
+      "title": "Triage unassigned work",
+      "kind": "screen",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Connects directly to All Tasks list & NSC-030 unassigned fixture",
+      "conflicts_or_guardrails": [
+        "Unassigned tasks must remain Backlog until explicitly assigned and made ready"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Dedicated triage workflow for unassigned scoped tasks (NSC-030) before entering executable Ready queue."
+    },
+    {
+      "page": 15,
+      "png": "references/task-work-v1/pages/page-15.png",
+      "section": "EXECUTE / ASSIGNMENT",
+      "title": "Assign responsibility before starting",
+      "kind": "interaction",
+      "batch": "Batch B",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses Rev 2.1 team roster personas (Raka, Nadia, Dimas, Clara, Sinta)",
+      "conflicts_or_guardrails": [
+        "Exactly one accountable human assignee; collaborators/watchers are separate non-accountable list"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Separates single accountable task owner from collaborators and enforces assignee requirement prior to Ready/Start."
+    },
+    {
+      "page": 16,
+      "png": "references/task-work-v1/pages/page-16.png",
+      "section": "EXECUTE / REQUIRED BLOCKER",
+      "title": "Inspect an active blocker",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "PARTIAL_READ_ONLY_IN_BATCH_A",
+      "prototype_overlap": "Aligns with Rev 2.1 INITIAL_MEMBER_BLOCKERS (mblk_1 sandbox webhook secret) and Northstar blk_ns1",
+      "conflicts_or_guardrails": [
+        "Display both 'In progress' status badge and orthogonal 'Blocked' chip; forbid secret values in blocker notes"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/05-1440-member-full-detail-nsc021-blocker-en.png",
+        "docs/evidence/screenshots/batch-a/09-768-member-task-sheet-nsc021-en.png",
+        "docs/evidence/screenshots/batch-a/11-390-member-mobile-detail-nsc021-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA1_myWorkGroupingAndNextAction"
+      ],
+      "notes": "Read-only BL-021 blocker inspection, orthogonal In Progress + Blocked display, and completion gate lock verified in Batch A UI-06; interactive resolution deferred to Batch C."
+    },
+    {
+      "page": 17,
+      "png": "references/task-work-v1/pages/page-17.png",
+      "section": "EXECUTE / CONTEXTUAL DETAIL / UI-06",
+      "title": "Inspect a task without losing the list",
+      "kind": "drawer",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "VERIFIED",
+      "prototype_overlap": "Reuses Rev 2.1 #detail-panel-root contextual drawer, scroll preservation, and focus restoration",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF shows 2 primary indigo buttons (+ New task & Later: full detail); demote drawer or header button to .btn-secondary",
+        "Must generalize #detail-panel-root via state.activeDetail while keeping selectedProjectId compatibility"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/04-1440-member-all-tasks-peek-nsc026-en.png",
+        "docs/evidence/screenshots/batch-a/06-1440-owner-all-tasks-bpt012-peek-en.png",
+        "docs/evidence/screenshots/batch-a/09-768-member-task-sheet-nsc021-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA2_allTasksAndDetailPreservation",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA4_adaptiveTaskDetailAndFocusTrap"
+      ],
+      "notes": "Plane-inspired contextual side-peek panel for UI-06 preserving list filters, scroll offset, and deep-link to full detail."
+    },
+    {
+      "page": 18,
+      "png": "references/task-work-v1/pages/page-18.png",
+      "section": "EXECUTE / DEPENDENCIES",
+      "title": "Connect tasks with explicit dependencies",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "PARTIAL_READ_ONLY_IN_BATCH_A",
+      "prototype_overlap": "New pure graph validation inside work-core.js",
+      "conflicts_or_guardrails": [
+        "Must reject circular references (DFS), self-links, and unauthorized cross-scope task IDs"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/04-1440-member-all-tasks-peek-nsc026-en.png",
+        "docs/evidence/screenshots/batch-a/05-1440-member-full-detail-nsc021-blocker-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-unit-work.txt"
+      ],
+      "notes": "Read-only dependency display (NSC-021 -> NSC-026 waiting state and downstream Blocks link) + next-action dependency gate verified in Batch A; dependency editor & cycle validation UI deferred to Batch C."
+    },
+    {
+      "page": 19,
+      "png": "references/task-work-v1/pages/page-19.png",
+      "section": "EXECUTE / RESOLVE BLOCKER",
+      "title": "Resolve the blocker, then verify the task",
+      "kind": "comparison",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "PARTIAL_READ_ONLY_IN_BATCH_A",
+      "prototype_overlap": "Replaces Rev 2.1 deferred blocker action with governed resolution flow",
+      "conflicts_or_guardrails": [
+        "Storyboard Before/After frame; implement inside Task Detail blocker panel. Clearing blocker MUST NOT complete task or advance Northstar 50%"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/05-1440-member-full-detail-nsc021-blocker-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA5_sharedStoreAndDeferred"
+      ],
+      "notes": "Read-only blocker resolution boundary, redaction reminder, and deferred Resolve blocker gate verified in Batch A; recording resolution & redacted evidence ref deferred to Batch C."
+    },
+    {
+      "page": 20,
+      "png": "references/task-work-v1/pages/page-20.png",
+      "section": "EXECUTE / ACCEPTED PREREQUISITE",
+      "title": "Start the next eligible task",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Aligns with computeProjectProgress showing Northstar 50/100 verified points",
+      "conflicts_or_guardrails": [
+        "NSC-026 transitions Backlog -> Ready -> In progress only after prerequisite NSC-021 reaches accepted Done"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Pre-start readiness checklist verifying active assignee, accepted prerequisite, and zero required blockers before Start work."
+    },
+    {
+      "page": 21,
+      "png": "references/task-work-v1/pages/page-21.png",
+      "section": "EXECUTE / TASK DETAIL",
+      "title": "A task is an outcome, not a checklist alone",
+      "kind": "screen",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "VERIFIED",
+      "prototype_overlap": "Uses Rev 2.1 2-column detail layout tokens and Nadia/Raka properties",
+      "conflicts_or_guardrails": [
+        "Checking all acceptance criteria items MUST NOT auto-mark task Done; Batch A renders read-only/placeholder links for Batch C/D sub-panels"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/05-1440-member-full-detail-nsc021-blocker-en.png",
+        "docs/evidence/screenshots/batch-a/04-1440-member-all-tasks-peek-nsc026-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA2_allTasksAndDetailPreservation"
+      ],
+      "notes": "Full Task Detail (outcome, read-only acceptance criteria without auto-Done, linked work, read-only evidence & review context, properties) verified in Batch A; interactive checklist/subtask/upload mutations deferred to Batches C-D."
+    },
+    {
+      "page": 22,
+      "png": "references/task-work-v1/pages/page-22.png",
+      "section": "STRUCTURE / SUBTASKS AND CHECKLIST",
+      "title": "Break work into independent subtasks",
+      "kind": "screen",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Extends single state.tasks store via parentTaskId (no separate subtask database)",
+      "conflicts_or_guardrails": [
+        "Reject hierarchy cycles; converted criterion links to child (NSC-032) without double-count; children finishing does NOT auto-approve parent"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Subtask creation and checklist-item-to-child-task conversion preserving parent acceptance gate."
+    },
+    {
+      "page": 23,
+      "png": "references/task-work-v1/pages/page-23.png",
+      "section": "EXECUTE / EVIDENCE UPLOAD",
+      "title": "Evidence is versioned and reviewable",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "New versioned evidence array on task record (simulated locally, no real file upload backend)",
+      "conflicts_or_guardrails": [
+        "Failed upload (screen-recording.mp4) stays visible with retry and MUST NOT count toward required valid evidence"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Versioned evidence manager showing Available vs Failed states, policy summary, and secret-hygiene guidance."
+    },
+    {
+      "page": 24,
+      "png": "references/task-work-v1/pages/page-24.png",
+      "section": "REVIEW / SUBMIT EVIDENCE",
+      "title": "Submit an exact task and evidence revision",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Connects Raka (Member) submission to Nadia (Owner/Reviewer) queue",
+      "conflicts_or_guardrails": [
+        "Must pin exact task revision, evidence revision, criteria revision, and baseline; enforce No self-approval"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Pre-submission checks and immutable review request creation (RV-DEV-02) transitioning task to In review."
+    },
+    {
+      "page": 25,
+      "png": "references/task-work-v1/pages/page-25.png",
+      "section": "REVIEW / REVIEWER WORKSPACE",
+      "title": "Review queue: act on assigned decisions",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Directly leverages Rev 2.1 Owner (Nadia Kusuma) persona toggle in .proto-bar",
+      "conflicts_or_guardrails": [
+        "Strictly scoped to active actor's review grants; omit unauthorized teams and non-assigned review requests"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Scoped Reviewer Queue showing only decisions assigned to Nadia Kusuma (RV-DEV-02) with scope-isolation notice."
+    },
+    {
+      "page": 26,
+      "png": "references/task-work-v1/pages/page-26.png",
+      "section": "REVIEW / DECISION",
+      "title": "Approve or request changes",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses Rev 2.1 secondary + primary button hierarchy (Request changes / Accept task)",
+      "conflicts_or_guardrails": [
+        "Recheck authority, pinned revision, blockers, and evidence at commit; task decision NEVER verifies milestone"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Independent reviewer decision view inspecting pinned evidence EV-DEV-r2 and choosing Accept task vs Request changes."
+    },
+    {
+      "page": 27,
+      "png": "references/task-work-v1/pages/page-27.png",
+      "section": "REVIEW / ALTERNATIVE OUTCOMES",
+      "title": "Review outcomes preserve history",
+      "kind": "comparison",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Directly validates computeProjectProgress invariant (Northstar 50%)",
+      "conflicts_or_guardrails": [
+        "Storyboard side-by-side comparison; both Request changes (In progress) and Accept task (Done) MUST leave Northstar at 50%"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Verifies non-destructive decision receipts for both reject and accept branches without milestone progress shortcuts."
+    },
+    {
+      "page": 28,
+      "png": "references/task-work-v1/pages/page-28.png",
+      "section": "REVIEW / ACTIVITY AND AUDIT",
+      "title": "Task activity preserves the decision trail",
+      "kind": "screen",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Complements Rev 2.1 project updates feed with task-scoped append-only timeline",
+      "conflicts_or_guardrails": [
+        "Append-only event log; edited notes never overwrite prior review receipts; hide unauthorized linked titles"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Chronological task activity timeline (Asia/Jakarta timestamps) plus record summary and Review reopen impact trigger."
+    },
+    {
+      "page": 29,
+      "png": "references/task-work-v1/pages/page-29.png",
+      "section": "REVIEW / REOPEN AND VERIFIED PROGRESS",
+      "title": "Reopen work without erasing prior approval",
+      "kind": "comparison",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reinforces A1b read-only milestone verification rule in Project Detail",
+      "conflicts_or_guardrails": [
+        "Storyboard branch comparison; Reopen requires mandatory reason and preserves original acceptance receipt; milestone 50% -> 80% stays separate authorized workflow"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Separates explicit milestone verification (50% -> 80%) from reopening an accepted task without rewriting published snapshots."
+    },
+    {
+      "page": 30,
+      "png": "references/task-work-v1/pages/page-30.png",
+      "section": "STRUCTURE / MOVE AND MILESTONE LINK",
+      "title": "Move a task without losing its history",
+      "kind": "screen",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses Rev 2.1 TEAMS & project milestone lists",
+      "conflicts_or_guardrails": [
+        "Impact preview required before save; relinking milestone NEVER awards progress credit"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Within-project team/milestone relocation for NSC-025 showing history, relation, grant, and baseline impact preview."
+    },
+    {
+      "page": 31,
+      "png": "references/task-work-v1/pages/page-31.png",
+      "section": "STRUCTURE / CROSS-PROJECT MOVE EXAMPLE",
+      "title": "Relocate a task to another project",
+      "kind": "comparison",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Moves NSC-030 between Rev 2.1 projects (Northstar Commerce -> Karta Logistics)",
+      "conflicts_or_guardrails": [
+        "Storyboard Before/After frame; implement as Move modal preview. Keep opaque task ID stable; atomic move with zero duplication"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Cross-project relocation verifying source & target grants, removing from source list, and preserving origin/target audit event."
+    },
+    {
+      "page": 32,
+      "png": "references/task-work-v1/pages/page-32.png",
+      "section": "STRUCTURE / REUSABLE TASKS",
+      "title": "Create from a template or duplicate structure",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Feeds into Batch B createTaskRecord() with new Backlog ID",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF renders 'Evidence and review history' as normal unchecked checkbox; render as disabled/locked exclusion (never copyable)"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Reusable template library (QA checklist, Creative review, SEO publish, Client report) with safe structure-only cloning."
+    },
+    {
+      "page": 33,
+      "png": "references/task-work-v1/pages/page-33.png",
+      "section": "STRUCTURE / EXPANSION CANDIDATE",
+      "title": "Typed custom fields by department",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses formatLocaleNumber for Money / IDR and TEAMS for department scoping",
+      "conflicts_or_guardrails": [
+        "Expansion candidate requiring explicit scope approval; custom fields never replace canonical status, priority, currency, or grants"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Versioned typed custom field definitions (Select, Text, Money/IDR, Date-only) with Unknown fallback for missing values."
+    },
+    {
+      "page": 34,
+      "png": "references/task-work-v1/pages/page-34.png",
+      "section": "STRUCTURE / EXPANSION CANDIDATE",
+      "title": "Custom status labels, stable meaning",
+      "kind": "comparison",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Preserves Rev 2.1 canonical task status enum across departments",
+      "conflicts_or_guardrails": [
+        "Storyboard mapping table; every custom label MUST map to one of 6 canonical classes and Blocked MUST remain independent"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Department-specific status labels (Development, Marketing) anchored to immutable canonical status semantics."
+    },
+    {
+      "page": 35,
+      "png": "references/task-work-v1/pages/page-35.png",
+      "section": "CROSS-DEPARTMENT / MARKETING TASK",
+      "title": "The same task engine supports marketing",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Reuses Batch C review decision engine with custom status label & custom field",
+      "conflicts_or_guardrails": [
+        "Illustrative Campaign Pilot project (MKT-014) is outside A1b 6-project baseline; isolate behind opt-in Batch E demo toggle; zero external ad-publish side effect"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Demonstrates non-engineering Creative approval (canonical In review) deliverable acceptance without launching ads or spend."
+    },
+    {
+      "page": 36,
+      "png": "references/task-work-v1/pages/page-36.png",
+      "section": "SCHEDULING / RECURRING TASKS",
+      "title": "Recurring work has separate occurrences",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Links to Rev 2.1 Karta Logistics / Engineering & Raka Pratama",
+      "conflicts_or_guardrails": [
+        "Schedule edits affect future occurrences only; deduplicate by occurrence key (REC-KRT-01 / YYYY-MM-DD)"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Recurring schedule template generating independent task occurrences so each occurrence preserves its own review and evidence."
+    },
+    {
+      "page": 37,
+      "png": "references/task-work-v1/pages/page-37.png",
+      "section": "MANAGEMENT / BULK UPDATE",
+      "title": "Bulk actions with per-record results",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Extends Batch B revision checks across multi-select rows",
+      "conflicts_or_guardrails": [
+        "Must show pre-execution scope preview and per-record Applied / No change needed / Revision conflict results"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Bulk priority update validating each selected record's grants and revision independently with selective retry."
+    },
+    {
+      "page": 38,
+      "png": "references/task-work-v1/pages/page-38.png",
+      "section": "MANAGEMENT / RETENTION",
+      "title": "Cancel or archive without deleting evidence",
+      "kind": "comparison",
+      "batch": "Batch D",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses canonical canceled status + separate archived boolean",
+      "conflicts_or_guardrails": [
+        "Storyboard side-by-side frame; Canceled status and Archived visibility are separate axes; neither deletes evidence/reviews or changes milestone progress"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Safe retention controls distinguishing Canceled execution outcome from read-only Archived visibility and authorized Restore."
+    },
+    {
+      "page": 39,
+      "png": "references/task-work-v1/pages/page-39.png",
+      "section": "MANAGEMENT / AI EXPANSION CANDIDATE",
+      "title": "Delegate work while retaining human responsibility",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Uses NSC-025 & Raka Pratama accountable owner",
+      "conflicts_or_guardrails": [
+        "Synthetic preview only (no live agent/API call); agent output is draft/evidence only and cannot self-approve, deploy, or spend"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Scoped AI agent delegation preview retaining human ownership, explicit budget/grant limits, and mandatory human review."
+    },
+    {
+      "page": 40,
+      "png": "references/task-work-v1/pages/page-40.png",
+      "section": "MANAGEMENT / ESTIMATES AND TIME CANDIDATE",
+      "title": "Estimates are not capacity or performance",
+      "kind": "screen",
+      "batch": "Batch E",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Matches Rev 2.1 honest-Unknown metric philosophy (never invent percentages)",
+      "conflicts_or_guardrails": [
+        "Unconfigured estimates, actual time, availability, and utilization MUST display Unknown / Not configured; no employee performance scores"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "Assigned task counts per status (7 assigned / 6 open / 1 Done, 1 blocker inside In progress) paired with honest Unknown time fields."
+    },
+    {
+      "page": 41,
+      "png": "references/task-work-v1/pages/page-41.png",
+      "section": "QUALITY / PERMISSION MODEL",
+      "title": "Same task. Different action authority.",
+      "kind": "matrix",
+      "batch": "Batch C",
+      "inspection_status": "VERIFIED",
+      "coverage": "DEFERRED",
+      "prototype_overlap": "Extends Rev 2.1 capability-based DEMO_CAPABILITIES & sanitizeStateForRole pattern",
+      "conflicts_or_guardrails": [
+        "Frontend simulation only (do not claim production security); enforce grant removal cache purge and zero unauthorized metadata leaks"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [],
+      "notes": "4-actor action authority matrix (Assignee, Project manager, Reviewer, Unrelated user) across 6 governed task actions."
+    },
+    {
+      "page": 42,
+      "png": "references/task-work-v1/pages/page-42.png",
+      "section": "RESPONSIVE / TABLET AND MOBILE",
+      "title": "Work anywhere without shrinking desktop",
+      "kind": "responsive",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "VERIFIED",
+      "prototype_overlap": "Matches Rev 2.1 Tablet adaptive icon rail and Mobile 5-tab bar (Home, Work, Projects, Inbox, More)",
+      "conflicts_or_guardrails": [
+        "Guardrail: PDF mobile frames include fake iOS status bar (9:41 / 100%); strictly FORBIDDEN by docs/spec/11-apple-design-review.md — omit in web UI",
+        "Guardrail: Tablet/Mobile list rows show 'Blocked' in status slot; always show 'In Progress' + orthogonal 'Blocked' badge (as shown on right mobile detail frame)"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/08-768-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/09-768-member-task-sheet-nsc021-en.png",
+        "docs/evidence/screenshots/batch-a/10-390-member-my-work-en.png",
+        "docs/evidence/screenshots/batch-a/11-390-member-mobile-detail-nsc021-en.png",
+        "docs/evidence/screenshots/batch-a/12-320-member-my-work-id.png",
+        "docs/evidence/screenshots/batch-a/13-320-member-all-tasks-id.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-ui-audit.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#workResponsive40",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA4_adaptiveTaskDetailAndFocusTrap"
+      ],
+      "notes": "Responsive layout target across 320, 390, and 768px with 44px touch targets, full-page mobile detail, and status menu fallback."
+    },
+    {
+      "page": 43,
+      "png": "references/task-work-v1/pages/page-43.png",
+      "section": "QUALITY / ALTERNATE STATES",
+      "title": "Design for failure, not only the happy path",
+      "kind": "states",
+      "batch": "Batch A",
+      "inspection_status": "VERIFIED",
+      "coverage": "PARTIAL_BATCH_A",
+      "prototype_overlap": "Directly extends Rev 2.1 8-fixture simState framework (empty, access_denied, stale, partial_failure)",
+      "conflicts_or_guardrails": [
+        "Deliver Empty/Access removed/Offline draft/Rejected baseline in Batch A; wire Save conflict in Batch B and Upload failed in Batch C"
+      ],
+      "visual_evidence": [
+        "docs/evidence/screenshots/batch-a/14-1440-member-work-empty-en.png"
+      ],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA6_workStatesAnd200Resize",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json#BA3_bpt012IsolationAndRoleSwitch"
+      ],
+      "notes": "Empty (No assignments), Access removed (restricted BPT-012 & access_denied), No results, Stale, Loading, and Partial failure verified in Batch A; Save conflict deferred to Batch B and Upload failed to Batch C."
+    },
+    {
+      "page": 44,
+      "png": "references/task-work-v1/pages/page-44.png",
+      "section": "HANDOFF / ACCEPTANCE AND REFERENCES",
+      "title": "Task & Work implementation contract",
+      "kind": "contract",
+      "batch": "READ",
+      "inspection_status": "VERIFIED",
+      "coverage": "READ_REFERENCED",
+      "prototype_overlap": "Maps TW-01..TW-07 to canonical AC-03, 05, 14, 16, 17 and DEC-009 + verified A1b components",
+      "conflicts_or_guardrails": [
+        "Mark acceptance passed ONLY with executed evidence; Batch E candidates require explicit owner scope approval"
+      ],
+      "visual_evidence": [],
+      "functional_evidence": [
+        "docs/evidence/tests/batch-a/batch-a-ui-audit.txt",
+        "docs/evidence/tests/batch-a/batch-a-browser-audit.json",
+        "docs/audits/DOTTEAM-BATCH-A-DELIVERY-REPORT.md"
+      ],
+      "notes": "Final acceptance contract and visual reference citations (Linear, ClickUp, Trello, Plane, Attio, DotTeam FR-04)."
+    }
+  ],
+  "assembled_prototype": {
+    "path": "dotteam-a1b.html",
+    "sha256": "5964b75256c530895de6572c98ce328ebe37d05db5596ffe7c65aa11a7365902",
+    "assembler": "scripts/assemble-prototype.mjs",
+    "deterministic_check": "PASS"
+  }
+}

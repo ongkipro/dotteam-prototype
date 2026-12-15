@@ -9,6 +9,7 @@ interface DotTeamCoreApi {
   TEAMS: Record<string, { id: string; name: string; color: string }>;
   DEMO_CAPABILITIES: Record<string, { canCreateProject: boolean; permittedTeams: string[] }>;
   INITIAL_PROJECTS: Array<Record<string, unknown>>;
+  INITIAL_TASKS: Array<Record<string, unknown>>;
   INITIAL_MEMBER_TASKS: Array<Record<string, unknown>>;
   getRoleCapabilities: (
     role: string,
@@ -53,12 +54,13 @@ interface DotTeamCoreApi {
     attentionCount: number;
     pendingReviews: number;
   };
-  getNextEligibleTask: (tasks: Array<Record<string, unknown>>) => {
+  getNextEligibleTask: (tasks: Array<Record<string, unknown>>, allTasks?: Array<Record<string, unknown>>) => {
     nextTask: Record<string, unknown> | null;
     bucket: string | null;
     actionable: Array<Record<string, unknown>>;
     blocked: Array<Record<string, unknown>>;
     inReview: Array<Record<string, unknown>>;
+    notReady?: Array<Record<string, unknown>>;
     completed: Array<Record<string, unknown>>;
   };
   sortMilestonesByDate: (projects: Array<Record<string, unknown>>) => Array<Record<string, unknown>>;
@@ -273,15 +275,20 @@ test('Capability check gates project creation and validates permitted team witho
   assert.equal(core.computeProjectProgress(draftRetainer.project).basis, 'retainer_kpi');
 });
 
-test('getNextEligibleTask excludes done/canceled tasks and prioritizes actionable over blocked and in_review', () => {
-  const result = core.getNextEligibleTask(core.INITIAL_MEMBER_TASKS);
+test('getNextEligibleTask excludes done/canceled/backlog/unmet-dep tasks and prioritizes actionable over blocked and in_review', () => {
+  // Unified Option 1 fixture: INITIAL_MEMBER_TASKS is derived from INITIAL_TASKS (Raka's 7 assigned tasks).
+  // Expected nextTask migrated from legacy 'tsk_2' -> 'task_nsc020' (NSC-020, P1 Ready, overdue 2026-12-12);
+  // all behavioral invariants (actionable > blocked > in_review, closed excluded) remain unchanged.
+  const result = core.getNextEligibleTask(core.INITIAL_MEMBER_TASKS, core.INITIAL_TASKS);
   assert.equal(result.bucket, 'actionable');
   assert.ok(result.nextTask);
-  assert.equal(result.nextTask.id, 'tsk_2'); // P1 actionable beats P0 blocked & excludes P1 done
+  assert.equal(result.nextTask.id, 'task_nsc020'); // P1 Ready overdue beats P0 Blocked & excludes Done/Backlog
+  assert.equal(result.nextTask.code, 'NSC-020');
   assert.equal(result.actionable.length, 2);
   assert.equal(result.blocked.length, 1);
   assert.equal(result.inReview.length, 1);
   assert.equal(result.completed.length, 1);
+  assert.equal(result.notReady?.length, 2);
 
   // When only done/canceled tasks exist, nextTask is null
   const noneOpen = core.getNextEligibleTask([
@@ -298,6 +305,24 @@ test('getNextEligibleTask excludes done/canceled tasks and prioritizes actionabl
   ]);
   assert.equal(onlyBlockedAndReview.bucket, 'blocked');
   assert.equal(onlyBlockedAndReview.nextTask?.id, 'blk');
+});
+
+test('Legacy-fixture regression: shared getNextEligibleTask preserves exact original tsk_1..tsk_5 behavior', () => {
+  const LEGACY_A1B_MEMBER_TASKS = [
+    { id: 'tsk_2', projectId: 'prj_karta', priority: 'P1', dueIso: '2026-12-16', status: 'in_progress', blocked: false },
+    { id: 'tsk_1', projectId: 'prj_northstar', priority: 'P0', dueIso: '2026-12-16', status: 'in_progress', blocked: true },
+    { id: 'tsk_3', projectId: 'prj_sora', priority: 'P2', dueIso: '2026-12-18', status: 'ready', blocked: false },
+    { id: 'tsk_4', projectId: 'prj_northstar', priority: 'P2', dueIso: '2026-12-15', status: 'in_review', blocked: false },
+    { id: 'tsk_5', projectId: 'prj_northstar', priority: 'P1', dueIso: '2026-12-14', status: 'done', blocked: false }
+  ];
+  const result = core.getNextEligibleTask(LEGACY_A1B_MEMBER_TASKS);
+  assert.equal(result.bucket, 'actionable');
+  assert.ok(result.nextTask);
+  assert.equal(result.nextTask.id, 'tsk_2');
+  assert.equal(result.actionable.length, 2);
+  assert.equal(result.blocked.length, 1);
+  assert.equal(result.inReview.length, 1);
+  assert.equal(result.completed.length, 1);
 });
 
 test('sortMilestonesByDate orders upcoming milestones strictly chronologically by dueIso', () => {

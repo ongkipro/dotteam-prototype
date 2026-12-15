@@ -1,0 +1,2906 @@
+
+
+=== PAGE 01 | Task & Work Studio V1 ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+VISUAL SPECIFICATION / FR-04
+Task & Work Studio V1
+Dynamic task management, personal priorities, flexible views and evidence-based execution.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+01  /  44
+dotteam.
+DYNAMIC WORK EDITION
+Find the work.
+Move it forward.
+Prove the result.
+A visual specification for personal work,
+team tasks, flexible structure,
+dependencies, review and safe changes.
+44 illustrated pages
+Original interface studies. Click the navigation links to
+explore selected scenarios.
+Explore scenarios
+My Work
+Raka Pratama / 15 Dec 2026
+Open workspace
+Ready or blocked
+3
+2 ready tasks + 1 required blocker
+In review
+1
+Awaiting reviewer
+Verified progress
+50%
+Northstar / 50 of 100 points
+ID / Task
+Assignee
+Pri.
+Status
+Due
+NSC-021
+Resolve sandbox access
+Northstar Commerce / Required blocker
+RP
+Raka P.
+P0
+In progress
+15 Dec
+NSC-020
+Confirm delivery checklist
+Northstar Commerce
+RP
+Raka P.
+P1
+Ready
+12 Dec
+KRT-008
+Review campaign tracking
+Karta Logistics
+RP
+Raka P.
+P1
+Ready
+16 Dec
+NSC-026
+Validate checkout integration
+Northstar Commerce
+RP
+Raka P.
+P1
+Backlog
+16 Dec
+SRA-014
+Submit monthly report
+Sora Mobility
+RP
+Raka P.
+P2
+In review
+19 Dec
+Required blocker
+Sandbox access is missing. Record a resolution and evidence before requesting review.
+
+
+=== PAGE 02 | One task record. Many ways to work. ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+INFORMATION ARCHITECTURE
+One task record. Many ways to work.
+My Work is personal; project work and all-task views are scoped. Every representation uses the same task IDs, fields and transition rules.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+02  /  44
+My Work
+Personal priorities, due dates and next actions.
+All Tasks
+Scoped discovery, list and table editing.
+Task Board
+Status groups with explicit transition actions.
+Calendar
+Date-based work and unscheduled queue.
+Task Detail
+Context, owner, blockers, evidence and activity.
+Review Queue
+Independent reviewer decisions and exact revisions.
+Shared domain contract
+Project
+One authorized project and owning team;
+optional milestone.
+Task
+Stable ID, one accountable assignee,
+status, priority, dates, criteria, revision.
+Related records
+Parent/subtask, dependency, blocker,
+evidence and review reference IDs.
+Project progress
+Separate milestone verification. No
+task-count or elapsed-time percentage.
+1
+No duplicated data
+Filters and saved views store display configuration, not extra task copies.
+2
+Scope before render
+Counts, search results and details require current grants.
+3
+Proposed design
+Core UI-05/06 first; advanced views and configurations staged.
+
+
+=== PAGE 03 | Explore the work lifecycle ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+READING GUIDE / SYNTHETIC FIXTURE
+Explore the work lifecycle
+Select a scenario. This standalone eight-task fixture uses a specific grant to Sora Mobility for reporting; it does not imply wider Marketing access or the same grants in every studio.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+03  /  44
+01 / Discover work
+List, board, table, calendar and saved views.
+02 / Create and assign
+Quick capture, triage, assignment and readiness.
+03 / Execute and unblock
+Open the access blocker and prerequisite chain.
+04 / Submit and review
+Evidence, review queue and alternative outcomes.
+05 / Dynamic structure
+Move tasks, templates, typed fields and statuses.
+06 / Repeat and manage
+Recurrence, bulk changes and retention.
+07 / History and roles
+Inspect activity and explicit action grants.
+08 / Mobile and recovery
+Adaptive work list, touch detail and error states.
+09 / Engineering handoff
+Candidate acceptance checks and design sources.
+Fixture baseline / 15 Dec 2026
+8
+Visible tasks
+7
+Assigned to Raka
+1
+Unassigned
+1
+Required blocker
+50/100
+Northstar verified points
+1
+Independent examples
+The initial list is a fixed reference snapshot. Later screens explicitly show
+proposed or progressed states.
+2
+Scope variant
+Raka has a specific Sora reporting grant in this fixture; not a blanket team
+grant.
+3
+Clickable navigation
+Buttons with links move between illustrations; they do not write records.
+
+
+=== PAGE 04 | My Work: know what needs attention ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+PERSONAL WORKSPACE / UI-05
+My Work: know what needs attention
+Order by explicit urgency and dates. Keep waiting and unassigned work distinguishable from eligible next actions.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+04  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+Raka Pratama / 6 open assigned tasks / Asia/Jakarta
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Overdue
+1
+Confirm delivery checklist
+NSC-020 / Northstar Commerce
+P1
+12 Dec
+Ready
+Today
+1
+Resolve sandbox access
+NSC-021 / Northstar Commerce
+P0
+15 Dec
+Blocked
+Upcoming
+4
+Review campaign tracking
+KRT-008 / Karta Logistics
+P1
+16 Dec
+Ready
+Validate checkout integration
+NSC-026 / Northstar Commerce
+P1
+16 Dec
+Backlog
+Prepare API integration tests
+NSC-025 / Northstar Commerce
+P1
+18 Dec
+Backlog
+Submit monthly report
+SRA-014 / Sora Mobility
+P2
+19 Dec
+In review
+Next eligible action
+After checking required blockers.
+Resolve required blocker
+NSC-021 needs sandbox access. Follow up with
+the integration owner.
+Open blocked task
+Ready to start
+NSC-020 / delivery checklist
+KRT-008 / campaign tracking
+Waiting for review
+SRA-014 / no new action until review decision.
+1
+Order
+Due groups first; sort P0-P3 and dates within each group.
+2
+Separate blockers
+A blocked task remains In progress. Show the owner and next action.
+3
+Eligible action
+Never suggest starting work with missing required dependencies.
+
+
+=== PAGE 05 | All Tasks: discover and act in scope ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / LIST
+All Tasks: discover and act in scope
+A compact list with project, assignee, priority, execution status and due date. Search and selection survive navigation.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+05  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+8 tasks / Authorized scope / As of 15 Dec 2026
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Search
+Search tasks
+Project
+All permitted
+Priority
+All
+Filter
+Display
+ID / Task
+Assignee
+Pri.
+Status
+Due
+NSC-020
+Confirm delivery checklist
+Northstar Commerce
+RP
+Raka P.
+P1
+Ready
+12 Dec
+NSC-021
+Resolve sandbox access
+Northstar Commerce / Required blocker
+RP
+Raka P.
+P0
+In progress
+15 Dec
+KRT-008
+Review campaign tracking
+Karta Logistics
+RP
+Raka P.
+P1
+Ready
+16 Dec
+NSC-026
+Validate checkout integration
+Northstar Commerce
+RP
+Raka P.
+P1
+Backlog
+16 Dec
+NSC-025
+Prepare API integration tests
+Northstar Commerce
+RP
+Raka P.
+P1
+Backlog
+18 Dec
+SRA-014
+Submit monthly report
+Sora Mobility
+RP
+Raka P.
+P2
+In review
+19 Dec
+KRT-006
+Validate Meta Pixel events
+Karta Logistics
+RP
+Raka P.
+P2
+Done
+14 Dec
+NSC-030
+Document support checklist
+Northstar Commerce
+U
+Unassigned
+P2
+Backlog
+Unscheduled
+1
+Same task
+Open a row as a peek drawer or a direct full detail.
+2
+No hidden filters
+Show scope and active filter chips; unknown dates remain Unscheduled.
+3
+Count accuracy
+8 visible records; role-specific scope is checked before counting.
+
+
+=== PAGE 06 | Board: move work, not just cards ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / KANBAN
+Board: move work, not just cards
+Six canonical status columns. Required blockers are labeled on cards, not moved into a competing status column.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+06  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+8 tasks / Authorized scope / As of 15 Dec 2026
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Backlog
+3
+NSC-026
+Validate checkout
+integration
+P1 / 16 Dec
+Raka P.
+NSC-025
+Prepare API integration
+tests
+P1 / 18 Dec
+Raka P.
+NSC-030
+Document support
+checklist
+P2 / Unscheduled
+Unassigned
+Add task
+Ready
+2
+NSC-020
+Confirm delivery checklist
+P1 / 12 Dec
+Raka P.
+KRT-008
+Review campaign tracking
+P1 / 16 Dec
+Raka P.
+In progress
+1
+NSC-021
+Resolve sandbox access
+P0 / 15 Dec
+Blocked
+In review
+1
+SRA-014
+Submit monthly report
+P2 / 19 Dec
+Raka P.
+Done
+1
+KRT-006
+Validate Meta Pixel
+events
+P2 / 14 Dec
+Raka P.
+Canceled
+0
+No canceled tasks
+1
+Board interaction
+Dragging a card requests a validated transition.
+2
+Keyboard alternative
+Use the status menu and confirmation for the same action.
+3
+Independent priority
+P0 urgent is not a status; blocked is a derived flag.
+
+
+=== PAGE 07 | A drag action is a transition request ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / TRANSITION CONTRACT
+A drag action is a transition request
+Illustrate two independent examples: a Ready task starts; a blocked task cannot jump directly to Done.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+07  /  44
+Allowed move
+KRT-008 is assigned and has no required blocker. Start work.
+Ready
+In progress
+KRT-008
+Review campaign tracking
+Eligible
+Expected result
+Start event recorded with actor and time. Task moves to In progress.
+Confirm start
+Rejected move
+NSC-021 has required blocker, missing evidence and review.
+In progress
+Done
+NSC-021
+Resolve sandbox access
+Blocked
+Expected result
+Status remains In progress. Show the reason and return focus to the original card.
+View required blocker
+1
+Validate
+Server rechecks grant, source revision and eligibility.
+2
+No fake success
+A rejected transition preserves status and position.
+3
+Audit
+Record actual transition, not the drag gesture.
+
+
+=== PAGE 08 | Task table: inline editing and columns ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / CONFIGURABLE TABLE
+Task table: inline editing and columns
+Use an Attio-inspired table for dense operations. Configure columns without bypassing transition or permission rules.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+08  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+5 matching tasks / Northstar Commerce / as of 15 Dec
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Search
+Northstar
+Columns
+Bulk edit
+Edit example
+ID
+Task
+Priority
+Due
+NSC-020
+Confirm delivery checklist
+P1
+12 Dec
+NSC-021
+Resolve sandbox access
+P0
+15 Dec
+NSC-026
+Validate checkout integration
+P1
+16 Dec
+NSC-025
+Prepare API integration tests
+P1
+18 Dec
+NSC-030
+Document support checklist
+P2
+Unscheduled
+15 Dec
+Display settings
+Personal view configuration.
+Task / ID
+Priority
+Due date
+Assignee
+Milestone
+Status
+Custom: Channel
+Save view settings
+1
+Inline editing
+Commit only a permitted field update with expected revision.
+2
+Date semantics
+Date-only deadlines use project timezone, not UTC shifting.
+3
+Columns
+Hide display fields, never erase or replace domain data.
+
+
+=== PAGE 09 | Calendar: dates from the same records ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / CALENDAR
+Calendar: dates from the same records
+December 2026, week of 14-20 Dec. Overdue and undated work stay visible outside the calendar.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+09  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+Authorized task scope / Dec 14-20 / Asia/Jakarta
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Mon
+14
+KRT-006
+Validate Meta
+Pixel events
+P2
+Tue
+15
+NSC-021
+Resolve sandbox
+access
+P0
+Wed
+16
+KRT-008
+Review campaign
+tracking
+P1
+NSC-026
+Validate
+checkout
+integration
+P1
+Thu
+17
+Fri
+18
+NSC-025
+Prepare API
+integration tests
+P1
+Sat
+19
+SRA-014
+Submit monthly
+report
+P2
+Sun
+20
+Outside this week
+Authorized records only.
+Overdue
+NSC-020 / delivery checklist
+Due 12 Dec / Ready
+Unscheduled
+NSC-030 / support checklist
+Unassigned / Backlog
+Date edit
+Open task to preview and save.
+1
+No duplicate events
+Calendar derives task dates; no extra calendar record.
+2
+Unknown is explicit
+Unscheduled is not overdue or zero.
+3
+Schedule authority
+Milestone-level schedule impact belongs to Timeline Studio V2.
+
+
+=== PAGE 10 | Build a reusable task view ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+WORK VIEWS / SAVED FILTERS
+Build a reusable task view
+Combine filters, grouping, sorting and columns. A shared view never confers access to the source records.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+10  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+8 tasks / Authorized scope / As of 15 Dec 2026
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+View configuration
+Candidate: Northstar review watchlist
+Name
+Northstar review watchlist
+Project scope
+Northstar Commerce
+Status
+In review or In progress
+Group by
+Execution status
+Sort
+Priority, then due date
+Save personal view
+Preview / current filter
+1 matching task as of 15 Dec 2026
+Resolve sandbox access
+NSC-021 / P0 / 15 Dec
+Required blocker
+Scoped on every load
+Save filter definitions and display preferences. Reevaluate live grants and current data
+whenever a view is opened.
+1
+Save config
+View is a filter/layout definition, not a data snapshot.
+2
+Preview
+Show matching count and no-match state before saving.
+3
+Sharing
+Shared view visibility and source record authorization are separate.
+
+
+=== PAGE 11 | Edit priority and date with an impact preview ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EDIT / INLINE PROPERTIES
+Edit priority and date with an impact preview
+Independent proposal for NSC-025. A task due date and a milestone target date are separate. No scope or verified-progress change is implied.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+11  /  44
+Before / r4
+NSC-025 / API integration tests
+Priority
+P1 / High
+Due date
+18 Dec 2026
+Milestone
+Development / target 21 Dec
+Execution status
+Backlog
+Expected behavior
+Select a priority or date cell. Source revision is r4.
+Edit properties
+After / proposed r5
+NSC-025 / API integration tests
+Priority
+P2 / Normal
+Due date
+20 Dec 2026
+Milestone
+Development / target 21 Dec
+Execution status
+Backlog
+Expected behavior
+Check downstream dates and acceptance requirements. If allowed, commit r5; 50/100 project points
+remain unchanged.
+Save permitted changes
+1
+Priority
+P0 urgent, P1 high, P2 normal, P3 low; not a status.
+2
+Date
+Validate timezone, dependency and schedule impact; unknown date is valid.
+3
+Conflict
+Compare current revision before committing; retain history.
+
+
+=== PAGE 12 | Create a task in seconds ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+CREATE / QUICK CAPTURE
+Create a task in seconds
+Keep the first action light. A task may enter Backlog without an assignee, due date or milestone; a permitted project and owning team are required.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+12  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+8 tasks / Authorized scope / As of 15 Dec 2026
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+ID / Task
+Assignee
+Pri.
+Status
+Due
+NSC-020
+Confirm delivery checklist
+Northstar Commerce
+RP
+Raka P.
+P1
+Ready
+12 Dec
+NSC-021
+Resolve sandbox access
+Northstar Commerce / Required blocker
+RP
+Raka P.
+P0
+In progress
+15 Dec
+KRT-008
+Review campaign tracking
+Karta Logistics
+RP
+Raka P.
+P1
+Ready
+16 Dec
+NSC-026
+Validate checkout integration
+Northstar Commerce
+RP
+Raka P.
+P1
+Backlog
+16 Dec
+NSC-025
+Prepare API integration tests
+Northstar Commerce
+RP
+Raka P.
+P1
+Backlog
+18 Dec
+SRA-014
+Submit monthly report
+Sora Mobility
+RP
+Raka P.
+P2
+In review
+19 Dec
+KRT-006
+Validate Meta Pixel events
+Karta Logistics
+RP
+Raka P.
+P2
+Done
+14 Dec
+NSC-030
+Document support checklist
+Northstar Commerce
+U
+Unassigned
+P2
+Backlog
+Unscheduled
+New task
+Quick capture / Backlog
+Task name *
+Document campaign QA checklist
+Project *
+Karta Logistics
+Owning team *
+Engineering
+Assignee
+Unassigned
+Priority
+P2 / Normal
+Optional: no due date or milestone selected.
+More details
+Create task
+1
+Required minimum
+Title, permitted project and owning team; stable ID created once.
+2
+Optional planning
+Assignee, date and milestone can be added later.
+3
+Quick entry
+A draft retry must not duplicate the task.
+
+
+=== PAGE 13 | Create or edit a complete task ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+CREATE / DETAILED FORM
+Create or edit a complete task
+Use a full form when scope, deliverables and acceptance criteria are known. Show optional fields only when relevant.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+13  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / My Work
+Synthetic preview
+RP
+New task
+Karta Logistics / detailed creation / example
+Task content
+Start with the outcome, then add criteria.
+Task name *
+Document campaign QA checklist
+Description
+Document QA checks for campaign tracking.
+Acceptance criteria
+Event mapping documented
+QA checklist reviewed
+Add criterion
+Properties
+Only authorized choices.
+Project / team
+Karta Logistics / Engineering
+Assignee
+Unassigned
+Priority / due
+P2 / Unscheduled
+Milestone
+None
+Create task
+1
+Draft
+Do not start or approve on creation.
+2
+Criteria
+Acceptance criteria are independently editable under task grants.
+3
+Retry
+Idempotency protects against duplicate task records.
+
+
+=== PAGE 14 | Triage unassigned work ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+CREATE / TRIAGE RESULT
+Triage unassigned work
+After the create action, the new record exists once. Triage adds ownership and priority without pretending that work has started.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+14  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Task triage
+Synthetic preview
+NK
+Task triage
+2 unassigned tasks / after creating KRT-031 / manager preview
+Document campaign QA checklist
+KRT-031 / Karta Logistics / P2
+Unassigned
+Document support checklist
+NSC-030 / Northstar Commerce / P2
+Unassigned
+Triage properties
+KRT-031 / new Backlog record
+Assignee
+Raka Pratama
+Priority
+P2 / Normal
+Due date
+22 Dec 2026
+Milestone
+None
+Preview assignment
+1
+Assign
+Choose a current, authorized member.
+2
+Readiness
+Backlog to Ready requires an accountable assignee and applicable gates.
+3
+No forced structure
+No milestone is required for routine tasks.
+
+
+=== PAGE 15 | Assign responsibility before starting ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / ASSIGNMENT
+Assign responsibility before starting
+Assignment and collaboration are distinct. A task can have several collaborators but one accountable assignee.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+15  /  44
+Before / unassigned
+KRT-031 / Backlog
+Document campaign QA checklist
+Accountable
+Unassigned
+Owning team
+Engineering
+Due date
+Unscheduled
+Status
+Backlog
+Assignment state
+The task is visible only within granted project scope; triage actions require specific authority.
+Choose assignee
+After / assignment
+KRT-031 / Ready
+Document campaign QA checklist
+Accountable
+Raka Pratama
+Owning team
+Engineering
+Due date
+22 Dec 2026
+Collaborator
+Sinta W. / optional
+Assignment state
+Ready after permitted assignment and readiness validation. No work has been completed.
+View assigned task
+1
+Scope check
+No assignment to a removed member or unrelated project.
+2
+Notification
+One deduplicated assignment notification per recipient/event.
+3
+Reassignment
+Keep previous owner and authorship in activity history.
+
+
+=== PAGE 16 | Inspect an active blocker ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / REQUIRED BLOCKER
+Inspect an active blocker
+NSC-021 is In progress, not a separate Blocked status. Resolve the actual blocker before the required review can proceed.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+16  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-021
+Synthetic preview
+RP
+Resolve sandbox access
+NSC-021 / Northstar Commerce / Task detail
+All tasks
+In progress
+Resolve sandbox access
+Task detail / NSC-021 / revision r3
+Required blocker / BL-021
+Sandbox provider access unavailable. Owner: integration lead. Follow-up: 15 Dec. Checkout integration cannot start.
+Acceptance criteria
+Access restored and checked
+Redacted access verification evidence
+Evidence / none attached
+Resolve blocker
+Submit review
+Properties
+Assignee
+Raka Pratama
+Priority
+P0 / Urgent
+Due date
+15 Dec 2026
+Reviewer
+Nadia Kusuma
+Blocks
+NSC-026
+Milestone
+Development
+1
+Record blocker
+Owner, reason, impact, next action and follow-up.
+2
+Do not bypass
+Required unresolved blockers prevent completion.
+3
+Preserve state
+Resolve blocker records separately; execution state remains unchanged.
+
+
+=== PAGE 17 | Inspect a task without losing the list ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / CONTEXTUAL DETAIL / UI-06
+Inspect a task without losing the list
+Plane-inspired side peek. The selected task retains a full-page deep link and preserves the list filters when closed.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+17  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work
+Synthetic preview
+RP
+Work
+8 tasks / Authorized scope / As of 15 Dec 2026
+New task
+My Work
+All Tasks
+Board
+Table
+Calendar
+Saved Views
+Review Queue
+Task / current status
+Confirm delivery checklist
+NSC-020 / Northstar Commerce
+Ready
+Resolve sandbox access
+NSC-021 / Northstar Commerce
+In progress
+Review campaign tracking
+KRT-008 / Karta Logistics
+Ready
+Validate checkout integration
+NSC-026 / Northstar Commerce
+Backlog
+Prepare API integration tests
+NSC-025 / Northstar Commerce
+Backlog
+Submit monthly report
+SRA-014 / Sora Mobility
+In review
+Validate Meta Pixel events
+KRT-006 / Karta Logistics
+Done
+Document support checklist
+NSC-030 / Northstar Commerce
+Backlog
+Validate checkout integration
+NSC-026 / Northstar Commerce
+Backlog
+Assignee
+Raka Pratama
+Priority
+P1 / High
+Due date
+16 Dec 2026
+Milestone
+Development
+Waiting dependency
+NSC-021 is not accepted yet.
+Dependencies
+Later: full detail
+1
+Peek
+Contextual drawer with stable selection and scroll.
+2
+Dependency
+Show unmet prerequisite; Backlog is not eligible to start.
+3
+Later snapshot
+Full detail shows NSC-026 only after its prerequisite is accepted and work
+starts.
+
+
+=== PAGE 18 | Connect tasks with explicit dependencies ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / DEPENDENCIES
+Connect tasks with explicit dependencies
+Finish-to-start is the initial dependency model. Reject circular references, unauthorized records and invalid self-links.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+18  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / Dependencies
+Synthetic preview
+RP
+Task dependencies
+NSC-026 / dependency editor / candidate
+Current relation
+One required predecessor.
+NSC-021
+Resolve sandbox access
+In progress
+NSC-026
+Validate checkout integration
+Backlog
+Finish-to-start
+NSC-026 becomes eligible only after NSC-021 reaches accepted completion and other readiness gates pass.
+Add dependency
+Select a permitted task.
+Predecessor
+NSC-021 / access
+Relation
+Finish-to-start / required
+Cycle rejected
+Adding NSC-026 as a predecessor of NSC-021 would create a
+cycle. Existing relation remains intact.
+Validate relation
+1
+Link not copy
+Store source and target IDs; show related tasks in context.
+2
+Cycle check
+Validate the entire affected graph at save.
+3
+Schedule vs readiness
+Dates are advisory; unmet required completion still gates execution.
+
+
+=== PAGE 19 | Resolve the blocker, then verify the task ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / RESOLVE BLOCKER
+Resolve the blocker, then verify the task
+Removing a blocker is not task completion. The example shows a recorded resolution and a separate required task review.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+19  /  44
+Before / open blocker
+NSC-021 / In progress / BL-021 open
+Access unavailable
+Follow up with integration lead. No secret values in task or evidence.
+Resolution reason
+Awaiting provider response
+Evidence reference
+None
+Completion gate
+Cannot submit review while blocker and required evidence are missing.
+Record resolution
+After / resolution recorded
+NSC-021 / In progress / BL-021 resolved
+Access restored
+Receipt EV-ACC-r1 confirms access without exposing credentials.
+Resolution reason
+Sandbox access restored and checked
+Evidence reference
+EV-ACC-r1 / redacted verification
+Completion gate
+Required review still pending. NSC-026 remains waiting.
+Later: accepted prerequisite
+1
+Resolution audit
+Record actor, time, reason and linked evidence.
+2
+Separate review
+The reviewer accepts NSC-021 in a later snapshot.
+3
+No automatic progress
+Project remains 50/100 verified points.
+
+
+=== PAGE 20 | Start the next eligible task ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / ACCEPTED PREREQUISITE
+Start the next eligible task
+Later snapshot: Nadia accepted NSC-021 with EV-ACC-r1. The required dependency is now satisfied; readiness is explicitly rechecked.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+20  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-026
+Synthetic preview
+RP
+Validate checkout integration
+NSC-026 / Ready / Raka Pratama
+Before starting
+Eligibility and linked records
+Predecessor accepted
+NSC-021 / Done after independent review. EV-ACC-r1 retained.
+Accountable assignee is active
+Required dependency accepted
+No active required blocker
+Start work
+Properties
+Project
+Northstar Commerce
+Milestone
+Development
+Priority
+P1 / High
+Due date
+16 Dec 2026
+Progress
+50/100 verified points
+1
+Before
+Backlog until prerequisite accepted; Ready only after validation.
+2
+Start
+Record actor, expected revision and actual start time.
+3
+After
+In progress, not Done; no automatic milestone verification.
+
+
+=== PAGE 21 | A task is an outcome, not a checklist alone ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / TASK DETAIL
+A task is an outcome, not a checklist alone
+After Start work, NSC-026 is In progress. Organize execution with criteria, subtasks, links, evidence and activity.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+21  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-026
+Synthetic preview
+RP
+Validate checkout integration
+NSC-026 / Northstar Commerce / after Start work
+All tasks
+In progress
+Outcome
+Confirm checkout behavior with reproducible sandbox tests.
+Acceptance criteria
+Payment request validated
+Failure scenarios tested
+QA evidence attached
+Related work
+NSC-021 / access prerequisite
+Done
+Manage subtasks
+Attach evidence
+Properties
+Assignee
+Raka Pratama
+Reviewer
+Nadia Kusuma
+Priority
+P1 / High
+Due date
+16 Dec 2026
+Milestone
+Development
+1
+Criteria
+Checklist completion does not automatically mark the task Done.
+2
+Linked records
+Dependency, subtasks and evidence keep stable IDs.
+3
+Next
+Collect valid evidence and satisfy review policy.
+
+
+=== PAGE 22 | Break work into independent subtasks ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / SUBTASKS AND CHECKLIST
+Break work into independent subtasks
+Subtasks are real task records with an owner, status and history. Converting a checklist item creates a linked child, not a duplicate obligation.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+22  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-026
+Synthetic preview
+RP
+Subtasks
+NSC-026 / checkout integration / structure proposal
+Parent task
+Acceptance checklist and linked work
+Payment request validated
+Failure scenarios tested
+QA evidence attached
+Subtasks
+Add subtask or convert checklist item
+Convert selected item
+Conversion preview
+Failure scenarios tested
+New child
+NSC-032 / Test negative paths
+Assignee
+Raka Pratama
+Status
+Backlog
+Linked criterion retained
+Original criterion now references the child outcome. Parent still requires
+evidence and acceptance.
+1
+Stable relationship
+Parent and child must share permitted scope; reject hierarchy cycles.
+2
+No double count
+Converted item keeps a reference to one child task.
+3
+Explicit parent gate
+Children completing does not automatically approve parent.
+
+
+=== PAGE 23 | Evidence is versioned and reviewable ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+EXECUTE / EVIDENCE UPLOAD
+Evidence is versioned and reviewable
+Attach files or safe references. Uploading, failed and available states are explicit. Only available, scoped evidence may support a review.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+23  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-026
+Synthetic preview
+RP
+Validate checkout integration
+NSC-026 / evidence manager
+All tasks
+In progress
+Evidence attachments
+Examples only; no actual test results are asserted.
+api-contract.pdf
+EV-CONTRACT-r1 / available
+Available
+checkout-test-results.json
+EV-DEV-r2 / synthetic negative-path evidence
+Available
+screen-recording.mp4
+Attempt 03 / upload failed
+Failed
+Upload or link
+Continue to submit
+Evidence policy
+Review uses a pinned revision.
+Required
+Contract + QA result
+Valid
+2 available references
+Failed
+Optional file not counted
+Visibility
+Project scope only
+Revision
+EV-DEV-r2
+1
+File state
+Failed upload is never accepted evidence. Retry safely.
+2
+No secret content
+Keep credential values and unrelated records out of attachments.
+3
+Revision
+Replacing a reviewed file creates a new revision and review request.
+
+
+=== PAGE 24 | Submit an exact task and evidence revision ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / SUBMIT EVIDENCE
+Submit an exact task and evidence revision
+The assignee requests independent review. The task becomes In review; project progress remains unchanged.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+24  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / Submit review
+Synthetic preview
+RP
+Submit for review
+NSC-026 / candidate review request RV-DEV-02
+Pre-submission checks
+All required criteria satisfied in this hypothetical snapshot.
+Payment request validated
+Failure scenarios tested
+Required evidence available
+No active required blocker
+Reviewer
+Nadia Kusuma / independent
+Review request
+Pinned source revisions.
+Task
+NSC-026 / r6
+Evidence
+EV-DEV-r2
+Criteria
+Acceptance r1
+Baseline
+Northstar b1 / 50%
+No self-approval
+Submission changes execution state only. No milestone approval or
+client publication.
+Submit review
+1
+Submit
+Check required criteria, evidence state, blockers and current grants.
+2
+Pin
+Create an immutable review request with source revisions.
+3
+Wait
+In review is not Done and not verified milestone progress.
+
+
+=== PAGE 25 | Review queue: act on assigned decisions ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / REVIEWER WORKSPACE
+Review queue: act on assigned decisions
+Reviewer view is scoped to Nadia. It is not a global approvals dashboard and does not expose work she cannot review.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+25  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Review Queue
+Synthetic preview
+NK
+Review Queue
+Nadia Kusuma / 1 review assigned in this scenario
+Validate checkout integration
+RV-DEV-02 / NSC-026 / EV-DEV-r2
+Submitted by Raka / 15 Dec / Due 16 Dec
+Open review
+Review scope
+Current authority checked.
+Reviewer
+Nadia Kusuma
+Assigned
+1 request
+Decision
+Pending
+Source
+Exact pinned revision
+Scope isolation
+Other teams and unauthorized review records
+are omitted.
+1
+Assignment
+Review queue includes only current review grants.
+2
+Exact source
+Review request identifies task and evidence revisions.
+3
+Inbox link
+Action-required notification opens this same request.
+
+
+=== PAGE 26 | Approve or request changes ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / DECISION
+Approve or request changes
+Reviewer decision is attached to the submitted evidence revision. Recheck authority, task revision, blockers and evidence at commit.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+26  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Review Queue / RV-DEV-02
+Synthetic preview
+NK
+Validate checkout integration
+NSC-026 / In review / independent reviewer Nadia
+Submitted evidence
+EV-DEV-r2 / accepted API contract r1 / task r6
+Payment request validated
+Failure scenarios tested
+Required evidence attached
+Reviewer note
+Review criteria and test evidence.
+Open evidence
+Decision
+RV-DEV-02 / separate authorized action
+Task decision only
+Accepting this task can satisfy a milestone criterion. It does not itself
+verify Development or publish progress.
+Current
+In review
+If accepted
+Done
+If changes
+In progress
+Request changes
+Accept task
+1
+Independent decision
+Submitter cannot self-approve where independent review is required.
+2
+Conflict
+If task/evidence changed after submission, require a new review.
+3
+History
+Record decision, note, actor, exact revision and time.
+
+
+=== PAGE 27 | Review outcomes preserve history ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / ALTERNATIVE OUTCOMES
+Review outcomes preserve history
+Two alternatives from the same submitted task revision, not sequential decisions on one review request.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+27  /  44
+A / Request changes
+NSC-026 / In progress
+Decision receipt
+Reviewer requires one additional edge-case test. Original review and evidence remain visible.
+Decision
+Changes requested
+Task state
+In progress
+Evidence
+EV-DEV-r2 retained
+Next
+Revise and submit new revision
+Northstar verified progress
+50%
+50 / 100 approved milestone points; unchanged by task decision
+B / Accept task
+NSC-026 / Done
+Decision receipt
+Acceptance recorded against RV-DEV-02. The task is complete, but project milestone verification is
+separate.
+Decision
+Accepted
+Task state
+Done
+Evidence
+EV-DEV-r2 pinned
+Next
+Evaluate milestone separately
+Northstar verified progress
+50%
+50 / 100 approved milestone points; unchanged by task decision
+View activity
+1
+Reject
+Return to In progress; new submission is a new review request.
+2
+Accept
+Only eligible approved work becomes Done.
+3
+No shortcut
+Milestone still needs its own criteria and authorized verification.
+
+
+=== PAGE 28 | Task activity preserves the decision trail ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / ACTIVITY AND AUDIT
+Task activity preserves the decision trail
+Later illustrative snapshot: NSC-026 was accepted after the access dependency was resolved. Show activity in order; edited notes do not rewrite previous receipts.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+28  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-026
+Synthetic preview
+RP
+Validate checkout integration
+NSC-026 / Northstar Commerce / accepted branch
+All tasks
+Done
+Activity
+15 Dec 2026 / Asia/Jakarta / synthetic event times.
+09:10
+Raka / started work
+Required predecessor NSC-021 accepted; Ready to In progress.
+10:25
+Raka / attached evidence
+EV-DEV-r2 available; API contract r1 retained.
+10:40
+Raka / submitted review
+RV-DEV-02 / task r6 / evidence EV-DEV-r2.
+11:20
+Nadia / accepted task
+Independent review receipt recorded; In review to Done.
+Record summary
+Review receipt and source links.
+Task status
+Done
+Reviewer
+Nadia Kusuma
+Decision
+RV-DEV-02 / accepted
+Evidence
+EV-DEV-r2
+Project progress
+50% / b1
+Review reopen impact
+1
+Traceable
+Actual implementation records actor, timestamp, changed fields and
+revision.
+2
+Scoped activity
+Hide unauthorized titles, snippets and linked assets.
+3
+Separate from chat
+Structured task events may be referenced in Updates; no duplicate manual
+report.
+
+
+=== PAGE 29 | Reopen work without erasing prior approval ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+REVIEW / REOPEN AND VERIFIED PROGRESS
+Reopen work without erasing prior approval
+Two separate branches: milestone verification may advance approved progress, or a task may be reopened with a reason and explicit impact.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+29  /  44
+A / Milestone verification
+Northstar Development / separate approval
+Before verified milestone
+50%
+50 / 100 points
+After eligible verification
+80%
+80 / 100 points; Development contributes 30
+Requires separate evidence and authority
+Assume all Development criteria and independent milestone review are satisfied. Verify once against
+baseline b1. Do not infer it from NSC-026 alone.
+Open Milestone Manager
+B / Reopen accepted task
+Alternative path / NSC-026 was Done
+Reopen reason *
+New failure found in acceptance scope
+Next status
+In progress
+Impact review
+Retain original acceptance and evidence. If linked verification is affected, require a separate authorized
+correction; published snapshots are not overwritten.
+Confirm reopen
+1
+Append only
+Preserve completed-task and verification receipts.
+2
+Correct explicitly
+Record reopen reason and affected acceptance basis.
+3
+Separate reporting
+No automatic rollback or advance of approved project percentage.
+
+
+=== PAGE 30 | Move a task without losing its history ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / MOVE AND MILESTONE LINK
+Move a task without losing its history
+Choose a new permitted project, owning team or milestone. Preview affected relationships, grants, dates and acceptance basis before saving.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+30  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / Move task
+Synthetic preview
+NK
+Move task
+NSC-025 / Prepare API integration tests / separate proposal
+Target location
+Move preserves the stable task record ID.
+Current project
+Northstar Commerce / Engineering
+Target project
+Northstar Commerce / Product
+Target milestone
+Development / optional
+Accountable owner
+Raka Pratama / verify grant
+Cross-project example
+Impact preview
+Candidate result, no mutation.
+History
+Preserve authors and revisions
+Related tasks
+Revalidate all linked records
+Grants
+Check target team and owner
+Milestone
+No progress credit by relinking
+Review required if basis changes
+If moving accepted work changes agreed deliverables or weighted scope,
+require an approved baseline revision.
+1
+Within scope
+Move only to an authorized destination; retain one accountable owner.
+2
+Keep relations
+Reject unsafe cross-project dependencies or unresolved grants.
+3
+Atomic save
+Recheck revision and impact; failure leaves the source unchanged.
+
+
+=== PAGE 31 | Relocate a task to another project ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / CROSS-PROJECT MOVE EXAMPLE
+Relocate a task to another project
+Separate example: NSC-030 is an unassigned Backlog task with no milestone or dependencies. Moving it requires target authority; no historic work is copied.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+31  /  44
+Before / source
+Document support checklist / task_030
+Project
+Northstar Commerce
+Owning team
+Product
+Assignee
+Unassigned
+Milestone / due
+None / Unscheduled
+Move impact
+Source record has no dependent acceptance or review history.
+Preview target
+After / authorized move
+Document support checklist / task_030
+Project
+Karta Logistics
+Owning team
+Engineering
+Assignee
+Unassigned
+Milestone / due
+None / Unscheduled
+Move impact
+One stable opaque ID. Source list removes the task; target list includes it. The move event retains origin
+and target.
+Confirm permitted move
+1
+Record identity
+Display code policy may retain an alias; stable task ID does not change.
+2
+Access
+Recheck source and target grants; source-only viewers lose access.
+3
+No duplication
+One atomic relocation; no new task, milestone credit or copied evidence.
+
+
+=== PAGE 32 | Create from a template or duplicate structure ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / REUSABLE TASKS
+Create from a template or duplicate structure
+Template cloning creates a new task identity. Never copy completion, private attachments, actual dates or historic approvals.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+32  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Task Templates
+Synthetic preview
+NK
+Task templates
+Candidate reusable library / 4 example templates
+QA checklist
+Criteria + test evidence
+Preview template
+Creative review
+Deliverable + review
+Preview template
+SEO publish
+Editing + validation
+Preview template
+Client report
+Period inputs + reviewer
+Preview template
+Clone preview
+QA checklist / TPL-QA v2
+Title and description
+Acceptance criteria
+Subtask structure
+Assignee suggestion
+Evidence and review history
+New Backlog record
+Assign new IDs and recheck target scope.
+Use selected structure
+1
+Template
+Pin source revision; users can edit cloned structure.
+2
+Duplicate
+Use the same cloning rules for an existing task.
+3
+Security
+No historical approval, secret or client-share grant is copied.
+
+
+=== PAGE 33 | Typed custom fields by department ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / EXPANSION CANDIDATE
+Typed custom fields by department
+Use configurable properties without building a second task schema. Core ownership, status, permission and acceptance remain canonical.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+33  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work settings
+Synthetic preview
+NK
+Custom fields
+Marketing team / proposed extension
+Field definitions
+Versioned schema, typed values.
+Field
+Type
+Required
+Channel
+Select
+No
+Asset format
+Select
+No
+Campaign ID
+Text
+No
+Estimated spend
+Money / IDR
+No
+Launch date
+Date-only
+No
+Add field
+Field editor
+Channel / scoped to Marketing
+Display name
+Channel
+Type
+Select
+Allowed values
+Meta / Google / Organic
+Visibility
+Authorized team scope
+Schema protection
+Disable or version a field; preserve prior values and audit.
+1
+Typed values
+Validate field type and enum IDs; show Unknown when missing.
+2
+Do not replace
+Custom fields cannot replace priority, status, money currency or grants.
+3
+Expansion
+Schema and migration behavior require later scope approval and tests.
+
+
+=== PAGE 34 | Custom status labels, stable meaning ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+STRUCTURE / EXPANSION CANDIDATE
+Custom status labels, stable meaning
+Teams can use their own language while canonical status classes preserve reporting, review, and completion rules.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+34  /  44
+Status mapping
+Examples of department-specific labels mapped to canonical states.
+Canonical
+Development
+Marketing
+Backlog
+Backlog
+Content ideas
+Ready
+Ready to build
+Ready to produce
+In progress
+Coding
+Creative production
+In review
+Code review
+Creative approval
+Done
+Accepted
+Approved deliverable
+Canceled
+Canceled
+Canceled
+Mapping editor
+Selected label: Creative approval
+Label
+Creative approval
+Canonical class
+In review
+Transition policy
+Review decision required
+Blocked remains independent
+A required blocker prevents completion in any applicable status. A renamed
+status does not bypass review or evidence.
+Validate mapping
+1
+Stable class
+Labels and order can vary; canonical semantics do not.
+2
+Version change
+Preview existing records and reports before migration.
+3
+No bypass
+A Done label still needs all applicable completion criteria.
+
+
+=== PAGE 35 | The same task engine supports marketing ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+CROSS-DEPARTMENT / MARKETING TASK
+The same task engine supports marketing
+Independent case: Creative review in a marketing project. The department-specific label maps to In review. Approval makes a deliverable accepted, not an ad campaign launched.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+35  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Campaign Pilot / MKT-014
+Synthetic preview
+NK
+Review campaign creative
+MKT-014 / Creative approval / canonical In review
+Deliverable / creative draft
+Synthetic product-neutral campaign / design and copy
+Creative A / 4:5
+CREATIVE-r2
+Claims reviewed
+Tracking QA attached
+Budget scope confirmed
+Evidence: EV-CREATIVE-r2 / tracking checklist
+Open submitted evidence
+Review decision
+Separate marketing reviewer / exact draft revision
+Assignee
+Creative producer
+Priority
+P1 / High
+Channel
+Meta / example field
+Canonical class
+In review
+No external side effect
+Acceptance unlocks an eligible launch task. It does not publish ads or
+authorize spend.
+Accept deliverable
+1
+Same engine
+Custom label maps to a canonical class; review and evidence rules remain
+stable.
+2
+No external action
+Ad publishing and spend need separate authorized operations.
+3
+Other divisions
+Procurement, SEO, finance and HR can use the same scoped task records.
+
+
+=== PAGE 36 | Recurring work has separate occurrences ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+SCHEDULING / RECURRING TASKS
+Recurring work has separate occurrences
+Schedule a template, not a permanent task that repeatedly loses history. Recurrence changes affect future occurrences by default.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+36  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Recurring tasks
+Synthetic preview
+NK
+Recurring tasks
+Candidate: Weekly campaign tracking check
+Schedule definition
+Template REC-KRT-01 / r2
+Frequency
+Weekly / every Monday
+Timezone
+Asia/Jakarta
+Start time
+21 Dec 2026 / 09:00
+Default assignee
+Raka Pratama
+Project / team
+Karta Logistics / Engineering
+Save schedule draft
+Next occurrences
+Preview only; records not created yet.
+Scheduled local
+Occurrence
+21 Dec / 09:00
+REC-KRT-01 / 2026-12-21
+28 Dec / 09:00
+REC-KRT-01 / 2026-12-28
+4 Jan / 09:00
+REC-KRT-01 / 2027-01-04
+Deduplicate by occurrence key
+If assignee becomes unavailable, surface reassignment; never silently drop work.
+1
+Unique occurrence
+Each occurrence has its own task, review and evidence.
+2
+Future-only edits
+Changing schedule does not rewrite previously generated tasks.
+3
+Recovery
+Pause future generation; retry safely with the same occurrence key.
+
+
+=== PAGE 37 | Bulk actions with per-record results ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+MANAGEMENT / BULK UPDATE
+Bulk actions with per-record results
+Preview affected scope, then apply validated edits individually. Show partial failure rather than claiming every selected row succeeded.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+37  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Work / Bulk update
+Synthetic preview
+NK
+Bulk priority update
+Independent example / 3 selected records / target P1
+Selection preview
+Priority change only; no status or milestone modification.
+Task
+Current
+Proposed
+NSC-025 / API tests
+P1
+P1
+NSC-030 / Support checklist
+P2
+P1
+SRA-014 / Monthly report
+P2
+P1
+Confirm only authorized records
+Check latest membership and expected task revision per selected record.
+Illustrative results
+1 applied / 1 unchanged / 1 conflict
+NSC-025
+No change needed
+NSC-030
+Applied / P1
+SRA-014
+Revision conflict
+Review conflict
+1
+Preview
+Show exact selection and changed fields before execution.
+2
+Partial success
+Report applied, unchanged, rejected and conflicted separately.
+3
+Retry
+Reapply only eligible failed records with refreshed revisions.
+
+
+=== PAGE 38 | Cancel or archive without deleting evidence ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+MANAGEMENT / RETENTION
+Cancel or archive without deleting evidence
+Cancellation is an execution outcome; archival is a separate proposed read-only retention action. Neither erases reviews, linked evidence or activity.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+38  /  44
+Cancel task
+NSC-025 / Backlog
+Reason
+Requirement removed
+Impact
+No downstream accepted work
+Result
+Canceled; history retained
+Retention impact
+Recheck required dependencies and linked criteria. If accepted scope is affected, use scope revision.
+Confirm cancellation
+Archive task
+KRT-006 / Done
+Reason
+Routine work completed
+Result
+Read-only in default views
+Restore
+Authorized return to visible list
+Retention impact
+Keep task ID, status and evidence. Restore does not reopen execution or change milestone progress.
+Confirm archive
+1
+Separate axes
+Canceled status and archived visibility are distinct.
+2
+No cascading delete
+Keep required references; handle dependents explicitly.
+3
+Restore
+Recheck access and preserve source status and record version.
+
+
+=== PAGE 39 | Delegate work while retaining human responsibility ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+MANAGEMENT / AI EXPANSION CANDIDATE
+Delegate work while retaining human responsibility
+An AI Agent may assist a task within a named capability and project scope. Agent output is evidence or a draft, not automatic acceptance.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+39  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Projects / Northstar Commerce / NSC-025
+Synthetic preview
+RP
+Prepare API integration tests
+NSC-025 / Backlog / delegation preview
+Delegation form
+Human accountable owner remains Raka.
+Agent reference
+QA assistant / approved registry
+Capability
+Draft test plan
+Input scope
+NSC-025 / accepted API contract
+Output
+Draft artifact + source references
+Request agent draft
+Execution receipt
+Synthetic preview / no agent actually called.
+Status
+Draft awaiting review
+Owner
+Raka Pratama
+Budget
+Explicit configured limit
+Grant
+Read scoped requirements
+No high-risk action
+Agent cannot self-approve, publish, deploy, transfer funds or widen access.
+External CLI execution needs separate policy.
+1
+Delegate
+Select a registered agent with scoped capability and limits.
+2
+Provenance
+Record run reference, inputs, artifact and errors.
+3
+Human decision
+Reviewer acceptance remains required where configured.
+
+
+=== PAGE 40 | Estimates are not capacity or performance ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+MANAGEMENT / ESTIMATES AND TIME CANDIDATE
+Estimates are not capacity or performance
+Workload begins with counts by owner and status. Hours and capacity require compatible estimates, availability and a defined reporting period.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+40  /  44
+dotteam.
+D
+Demo workspace
+Private workspace
+WORKSPACE
+Overview
+My Work
+Inbox
+Projects
+Updates
+Teams
+OPERATIONS
+Calendar
+Knowledge
+Reports
+SYSTEM
+Settings
+Workspace / Assigned work
+Synthetic preview
+NK
+Assignment overview
+Raka Pratama / initial eight-record fixture
+Assigned work
+7 assigned tasks / 6 open / 1 Done
+Backlog
+2
+Ready
+2
+In progress
+1
+In review
+1
+Done
+1
+Required blocker
+1 open task with a required blocker; counted inside In progress.
+Time details / optional
+No verified estimate or actual time fixture.
+Period
+15-21 Dec 2026
+Estimated hours
+Unknown
+Actual time
+Unknown
+Availability
+Not configured
+Utilization
+Unknown
+Avoid invented metrics
+Task count is not effort, capacity, utilization or employee performance.
+1
+Basic count
+Count assigned task records once in the scoped snapshot.
+2
+Optional time
+Estimate and actual time have distinct units/source and period.
+3
+No performance score
+Do not infer productivity from volume of work.
+
+
+=== PAGE 41 | Same task. Different action authority. ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+QUALITY / PERMISSION MODEL
+Same task. Different action authority.
+Illustrative permissions for one review-required task. Role names do not confer global access; current project/resource grants and action rules determine eligibility.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+41  /  44
+Action matrix
+NSC-026 / submitted revision r6 / independent review
+Action
+Assignee
+Project manager
+Reviewer
+Unrelated user
+Read task, evidence
+Granted
+Granted
+Granted
+Denied
+Edit own execution fields
+Granted before submit
+Policy-limited
+No implicit grant
+Denied
+Submit review
+Granted if eligible
+No implicit grant
+No
+Denied
+Approve submitted review
+Denied for own work
+Explicit independent grant
+Independent only
+Denied
+Reassign owner
+No implicit grant
+Explicit grant
+No implicit grant
+Denied
+Archive / scope change
+No implicit grant
+Explicit grant
+No implicit grant
+Denied
+Grant removal and stale review
+Recheck on every request and mutation. If authority is revoked, remove task content from lists, detail, inbox and cache; preserve authorship and decision history for authorized users.
+1
+Assignee
+One accountable human; collaborator and agent grants are distinct.
+2
+Reviewer
+Decision is scoped to exact review revision and current authority.
+3
+No unauthorized metadata
+No titles, counts, attachments or error clues for inaccessible records.
+
+
+=== PAGE 42 | Work anywhere without shrinking desktop ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+RESPONSIVE / TABLET AND MOBILE
+Work anywhere without shrinking desktop
+Tablet uses compact list and contextual detail; phone uses touch-first groups and full-page detail. Same permissions, task IDs and transition rules.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+42  /  44
+My Work
+Raka / 6 open tasks
+Search
+Search assigned tasks
+Confirm delivery checklist
+NSC-020 / Northstar Commerce
+12 Dec
+Ready
+Resolve sandbox access
+NSC-021 / Northstar Commerce
+15 Dec
+Blocked
+Review campaign tracking
+KRT-008 / Karta Logistics
+16 Dec
+Ready
+Validate checkout integration
+NSC-026 / Northstar Commerce
+16 Dec
+Backlog
+Prepare API integration tests
+NSC-025 / Northstar Commerce
+18 Dec
+Backlog
+Submit monthly report
+SRA-014 / Sora Mobility
+19 Dec
+In review
+Tablet / list first; selected task opens sheet
+9:41
+100%
+My Work
+6 open assigned tasks
+Overdue
+Confirm delivery checklist
+P1 / 12 Dec / Ready
+Today
+Resolve sandbox access
+P0 / 15 Dec / Blocked
+Upcoming
+Review campaign tracking
+P1 / 16 Dec / Ready
+Home
+Work
+Projects
+Inbox
+More
+9:41
+100%
+NSC-021
+Resolve sandbox access
+In progress
+Blocked
+Sandbox access unavailable.
+Follow up with integration lead.
+Acceptance criteria
+Access restored and checked.
+Redacted verification evidence.
+Resolve blocker
+Submit review
+Home
+Work
+Projects
+Inbox
+More
+1
+Tablet
+Compact list and sheet; local board scrolling if selected.
+2
+Mobile
+Today / upcoming / overdue with readable labels; 44px actions.
+3
+Same semantics
+Status menus provide a keyboard and touch alternative to drag.
+
+
+=== PAGE 43 | Design for failure, not only the happy path ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+QUALITY / ALTERNATE STATES
+Design for failure, not only the happy path
+These six alternate states prevent silent loss, leakage and false success. Task Activity preserves actual accepted mutations and decision receipts.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+43  /  44
+No assignments
+Empty
+Nothing is assigned in this scope. Do not substitute
+unrelated tasks.
+Back to Work
+Access removed
+Restricted
+Remove cached task titles and attachments. Return to
+permitted scope.
+Return safely
+Save conflict
+Revision changed
+Another editor saved r7. Compare with your draft before
+reapplying.
+Compare revisions
+Offline draft
+Stale
+Keep a local permitted draft with timestamp. No claim of
+successful save.
+Reconnect
+Upload failed
+Evidence unavailable
+Keep the failed attempt visible; do not count it in review
+evidence.
+Retry upload
+Rejected transition
+Not eligible
+Required blocker or review is unresolved. Preserve
+current status.
+Inspect reason
+
+
+=== PAGE 44 | Task & Work implementation contract ===
+
+DOTTEAM  /  TASK & WORK STUDIO V1
+HANDOFF / ACCEPTANCE AND REFERENCES
+Task & Work implementation contract
+Owner review pending. Use the storyboard as a design reference; mark acceptance passed only with executed evidence.
+Design proposal  /  Synthetic records  /  PDF storyboard, not executable software  /  Owner review pending
+44  /  44
+Acceptance checks
+Candidate checks trace to canonical AC-03,05,14,16,17.
+Check
+Capability
+Required result (not yet tested)
+TW-01
+Create / assign / triage
+Scoped create once, explicit readiness; unassigned stays Backlog.
+TW-02
+All representations
+Same IDs, scoped counts, search, filters, board and calendar.
+TW-03
+Transitions
+Blocker independent; reject invalid status, cycle or stale edit.
+TW-04
+Review / evidence
+Exact revision, no self-approval, reject and resubmit safely.
+TW-05
+Project progress
+Task Done leaves 50%; separate eligible milestone yields 80%.
+TW-06
+Dynamic structure
+Move, clone, custom mapping and recurrence preserve history.
+TW-07
+Quality / scope
+320/390/768/1024/1440; keyboard, focus, touch, EN/id-ID.
+Reference sources
+Click official source names.
+Linear / My Issues
+Personal work and prioritization
+ClickUp / Task views
+Multiple representations
+Trello / Cards and lists
+Card hierarchy and interaction
+Plane / Work items
+Contextual detail and related work
+Attio / Table views
+Configurable table and record preview
+DotTeam / FR-04
+Canonical visual reference dc017a0
+A2 core UI-05/06 first. Later views, custom fields, status mapping,
+recurrence, time and AI require approved scope. Use DEC-009 and
+owner-accepted A1b components after verification. No signed-in vendor
+audit, repo changes or executed application tests.

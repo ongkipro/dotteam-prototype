@@ -1,0 +1,16 @@
+✔ Batch A: single authoritative INITIAL_TASKS store holds 8 PDF records + BPT-012 with derived INITIAL_MEMBER_TASKS (3.794615ms)
+✔ Batch A: Member authorized scope sees exact 8 PDF tasks; Owner sees 9 including BPT-012; no team broadening (0.727538ms)
+✔ Batch A: BPT-012 cannot leak through Member search, filters, or personal assignments (2.022604ms)
+✔ Batch A: My Work groups Overdue, Today, Upcoming, Unscheduled deterministically at 2026-12-15 and excludes unassigned (25.52002ms)
+✔ Batch A: canonical task statuses, independent Blocked flag, and dependency gate invariants (2.041361ms)
+✔ Batch A: All Tasks search, filters, and sorting operate accurately within authorized scope (1.469636ms)
+✔ Batch A: sanitizeStateForRole clears restricted BPT-012 task detail and work filters on Owner -> Member switch (1.442931ms)
+✔ Batch A: Northstar verified progress remains strictly 50% regardless of task counts or statuses (0.736149ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.055944

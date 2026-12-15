@@ -2750,6 +2750,933 @@
       }
     }
 
+    /* ==============================================================
+       TASK & WORK STUDIO V1 — BATCH A STYLES (UI-05, ALL TASKS, UI-06)
+       Inherits DEC-009 :root tokens; rem-scaled >= 0.75rem; WCAG AA.
+       ============================================================== */
+    .work-header-row {
+      margin-bottom: 12px;
+    }
+
+    .work-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .work-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-decorative);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .work-tab {
+      position: relative;
+      padding: 10px 14px;
+      font-size: 0.8438rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      white-space: nowrap;
+      transition: color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+    }
+
+    .work-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .work-tab.is-active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .work-context-note {
+      font-size: 0.7813rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      margin-bottom: 16px;
+    }
+
+    /* My Work 2-column desktop layout */
+    .work-mywork-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 312px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .work-mywork-layout.has-peek {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .work-mywork-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .work-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .work-group-title {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .work-group-title.is-overdue {
+      color: #B91C1C;
+    }
+
+    .work-group-empty {
+      font-size: 0.7813rem;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border: 1px dashed var(--border-decorative);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .work-card-stack {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .work-task-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--border-decorative);
+      background: var(--canvas);
+      transition: background-color 0.12s var(--ease-out);
+    }
+
+    .work-task-card:last-child {
+      border-bottom: 0;
+    }
+
+    .work-task-card:hover {
+      background: var(--surface);
+    }
+
+    .work-task-card.is-selected {
+      background: var(--primary-tint);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .work-task-card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .work-task-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .work-task-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .work-task-card-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .work-task-card-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .work-task-badges {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .work-code-mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .work-sub-alert {
+      font-weight: 600;
+      color: var(--accent-pink);
+    }
+
+    .work-sub-warn {
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .work-due-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 56px;
+      text-align: right;
+    }
+
+    .work-due-label.is-overdue,
+    .kv-val.is-overdue {
+      color: #B91C1C;
+    }
+
+    /* Semantic Status Glyphs & Canonical Status Pills */
+    .work-glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .work-glyph-open { color: var(--text-muted); }
+    .work-glyph-progress { color: var(--primary); }
+    .work-glyph-blocked { color: var(--accent-amber); }
+    .work-glyph-review { color: var(--accent-violet); }
+    .work-glyph-done { color: var(--accent-green); }
+    .work-glyph-canceled { color: var(--text-muted); }
+
+    .work-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.333;
+      white-space: nowrap;
+    }
+
+    .work-status-backlog { color: var(--text-secondary); background: var(--muted-surface); }
+    .work-status-ready { color: var(--accent-blue); background: var(--tint-blue); }
+    .work-status-in_progress { color: var(--primary); background: var(--primary-tint); }
+    .work-status-in_review { color: var(--accent-violet); background: #F5F3FF; }
+    .work-status-done { color: var(--accent-green); background: var(--tint-green); }
+    .work-status-canceled { color: var(--text-secondary); background: var(--muted-surface); }
+
+    /* Next Eligible Action Side Panel */
+    .work-next-panel {
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .work-next-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .work-next-sub {
+      margin: 4px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .work-next-highlight {
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-next-task-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .work-next-task-due {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .work-full-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .work-next-empty {
+      font-size: 0.7813rem;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+    }
+
+    .work-blocker-callout {
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      background: var(--tint-amber);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-blocker-callout-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .work-blocker-callout-desc {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .work-next-list-block {
+      border-top: 1px solid var(--border-decorative);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-next-list-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .work-next-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-mini-link {
+      text-align: left;
+      font-size: 0.7813rem;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      line-height: 1.35;
+    }
+
+    .work-mini-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .work-next-note {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .work-completed-wrap {
+      padding-top: 4px;
+    }
+
+    .work-scope-footnote {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    /* All Tasks Toolbar & Table */
+    .work-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .work-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .work-search-field .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .work-search-field .input {
+      width: 100%;
+      padding-left: 34px;
+      padding-right: 32px;
+    }
+
+    .work-search-field .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+    }
+
+    .work-search-field .search-clear:hover {
+      color: var(--text-primary);
+      background: var(--muted-surface);
+    }
+
+    .kv-val .text-link-btn {
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .work-select {
+      width: auto;
+      min-width: 144px;
+      max-width: 100%;
+    }
+
+    .work-filter-chip.is-active {
+      background: var(--tint-pink);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+    }
+
+    .work-table-wrap {
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      overflow-x: auto;
+    }
+
+    .work-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .work-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-decorative);
+      white-space: nowrap;
+    }
+
+    .work-table th.num,
+    .work-table td.num {
+      text-align: right;
+    }
+
+    .work-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-decorative);
+      vertical-align: middle;
+      font-size: 0.8125rem;
+    }
+
+    .work-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .work-tr:hover td {
+      background: var(--surface);
+    }
+
+    .work-tr.is-selected td {
+      background: var(--primary-tint);
+    }
+
+    .work-row-trigger {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .work-table-code {
+      min-width: 62px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .work-row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .work-row-title {
+      font-size: 0.8438rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .work-row-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .work-assignee-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+    }
+
+    .work-mini-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary-tint);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .work-mini-avatar.is-unassigned {
+      background: var(--muted-surface);
+      color: var(--text-secondary);
+    }
+
+    .work-status-cell {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-mobile-list {
+      display: none;
+    }
+
+    /* Task Detail Drawer & Full Detail Page (UI-06) */
+    .work-drawer-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-drawer-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-detail-status-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-detail-inline-note {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .work-detail-desc {
+      margin: 0;
+      font-size: 0.8438rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .work-detail-alert {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-detail-alert-amber {
+      background: var(--tint-amber);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+    }
+
+    .work-detail-alert-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .work-detail-alert-title {
+      font-size: 0.8438rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .work-detail-alert-body {
+      margin: 0;
+      font-size: 0.7813rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .work-detail-alert-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .work-dep-list,
+    .work-evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-dep-met {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--tint-green);
+      color: var(--accent-green);
+      font-size: 0.7813rem;
+      font-weight: 600;
+    }
+
+    .work-downstream-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .work-downstream-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-criteria-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-criteria-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-sm);
+      background: var(--canvas);
+      font-size: 0.8125rem;
+    }
+
+    .work-criteria-glyph {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-control);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--canvas);
+    }
+
+    .work-criteria-item.is-met .work-criteria-glyph {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .work-criteria-text {
+      flex: 1;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .work-criteria-state {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .work-evidence-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .work-evidence-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .work-evidence-id {
+      margin-top: 2px;
+    }
+
+    .work-review-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-review-text {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .work-muted-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .work-readonly-banner {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* Full Detail Page Layout (PDF Pages 16 & 21) */
+    .work-full-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .work-full-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .work-full-main {
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .work-full-props-card {
+      border: 1px solid var(--border-decorative);
+      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 1199px) {
+      .work-mywork-layout,
+      .work-full-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .work-table-wrap {
+        display: none;
+      }
+
+      .work-mobile-list {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border-decorative);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--canvas);
+      }
+
+      .work-task-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .work-task-card-right {
+        justify-content: space-between;
+        padding-left: 30px;
+      }
+
+      .work-task-badges {
+        justify-content: flex-start;
+      }
+
+      .work-toolbar-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .work-search-field {
+        grid-column: 1 / -1;
+      }
+
+      .work-select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+      }
+
+      .work-tab {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .work-expand-btn,
+      .work-peek-toggle-btn {
+        display: none;
+      }
+
+      .work-full-main,
+      .work-full-props-card {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .work-toolbar-row {
+        grid-template-columns: 1fr;
+      }
+
+      .work-task-card-right {
+        padding-left: 0;
+        flex-wrap: wrap;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3044,7 +3971,136 @@
           accessDeniedTitle: 'Access restricted for current demo role',
           accessDeniedDesc: 'This simulated state demonstrates how DotTeam communicates workspace scope limits when a member opens an executive-only view. Simulated prototype state — not real authentication or security.',
           switchToOwner: 'Switch to Owner',
-          returnNormal: 'Return to normal view'
+          returnNormal: 'Return to normal view',
+          /* Task & Work Studio V1 — Batch A (EN) */
+          screenWorkTitle: 'Work',
+          screenWorkShort: 'Work',
+          workMetaScopeMember: 'Raka Pratama · Authorized scope · As of 15 Dec 2026',
+          workMetaScopeOwner: 'Nadia Kusuma · Full portfolio scope · As of 15 Dec 2026',
+          workTabMyWork: 'My Work',
+          workTabAllTasks: 'All Tasks',
+          workTabBoardDeferred: 'Board',
+          workTabTableDeferred: 'Table',
+          workTabCalendarDeferred: 'Calendar',
+          workTabSavedViewsDeferred: 'Saved Views',
+          workTabReviewQueueDeferred: 'Review Queue',
+          workNewTaskDeferred: 'New task',
+          workOpenCountSingle: '{count} open assigned task',
+          workOpenCountPlural: '{count} open assigned tasks',
+          workScopedCountSingle: '{count} task · Authorized scope · As of 15 Dec 2026',
+          workScopedCountPlural: '{count} tasks · Authorized scope · As of 15 Dec 2026',
+          workFilteredCount: 'Showing {shown} of {total} authorized tasks',
+          workGroupOverdue: 'Overdue',
+          workGroupToday: 'Today',
+          workGroupUpcoming: 'Upcoming',
+          workGroupUnscheduled: 'Unscheduled',
+          workGroupCompleted: 'Completed & closed',
+          workGroupEmptyUnscheduled: 'No assigned unscheduled tasks in this scope.',
+          workNextActionHeading: 'Next eligible action',
+          workNextActionSub: 'Excludes Done, Canceled, Backlog, unassigned, blocked, and unmet prerequisites.',
+          workOpenNextTask: 'Open next task',
+          workInspectBlockedTask: 'Inspect blocked task',
+          workRequiredBlockerAlert: 'Required blocker active',
+          workRequiredBlockerHint: '{code} remains In Progress with blocker {blockerId} open. Resolve before review.',
+          workReadyListHeading: 'Ready to start',
+          workWaitingReviewHeading: 'Waiting for review',
+          workWaitingReviewHint: 'No new execution action until independent review decision.',
+          workWaitingDepHeading: 'Waiting on dependency',
+          workWaitingDepHint: '{code} requires {depCode} to reach Done first.',
+          workNoEligibleNext: 'No immediately eligible task in your queue.',
+          workUnassignedExcludedNote: 'Unassigned tasks appear in All Tasks only — never as personal assignments.',
+          workShowCompleted: 'Show completed ({count})',
+          workHideCompleted: 'Hide completed ({count})',
+          workSearchPlaceholder: 'Search tasks by ID, title, project, or assignee…',
+          workFilterProject: 'Project',
+          workFilterAllProjects: 'All permitted projects',
+          workFilterStatus: 'Status',
+          workFilterAllStatuses: 'All statuses',
+          workFilterPriority: 'Priority',
+          workFilterAllPriorities: 'All priorities',
+          workFilterAssignee: 'Assignee',
+          workFilterAllAssignees: 'All assignees',
+          workFilterAssignedToMe: 'Assigned to me',
+          workFilterUnassigned: 'Unassigned only',
+          workFilterBlockedOnly: 'Blocked only',
+          workSortLabel: 'Sort',
+          workSortPriority: 'Priority (P0–P3)',
+          workSortDue: 'Due date',
+          workSortStatus: 'Execution status',
+          workSortCode: 'Task ID',
+          workResetFilters: 'Reset filters',
+          workColTask: 'ID / Task',
+          workColAssignee: 'Assignee',
+          workColPriority: 'Pri.',
+          workColStatus: 'Status',
+          workColDue: 'Due',
+          workUnassignedLabel: 'Unassigned',
+          workUnscheduledLabel: 'Unscheduled',
+          workOpenTask: 'Open task',
+          workViewInMyWork: 'Open My Work',
+          workViewProjectTasks: 'View project tasks ({count})',
+          workEmptyAssignedTitle: 'No assignments in this scope',
+          workEmptyAssignedDesc: 'Nothing is assigned to this persona in the current workspace scope. Unrelated or unauthorized tasks are never substituted.',
+          workEmptyAssignedAction: 'Browse All Tasks',
+          workNoMatchingTasksTitle: 'No matching tasks',
+          workNoMatchingTasksDesc: 'Try adjusting your search query, status, priority, or project filters.',
+          workRestrictedTaskTitle: 'Task access restricted',
+          workRestrictedTaskDesc: 'This task belongs to a project outside your authorized role scope. Cached titles and metadata are omitted.',
+          workBackToWork: 'Back to Work',
+          workBackToMyWork: 'Back to My Work',
+          workBackToAllTasks: 'Back to All Tasks',
+          workExpandFullDetail: 'Full detail',
+          workCollapseToPeek: 'Side peek',
+          workDetailSubtitle: 'Read-only Batch A detail · Mutations deferred to Batches B–C',
+          workDetailOutcome: 'Outcome & description',
+          workDetailProperties: 'Properties',
+          workDetailStableId: 'Stable record ID',
+          workDetailProject: 'Project',
+          workDetailAssignee: 'Accountable assignee',
+          workDetailReviewer: 'Independent reviewer',
+          workDetailPriority: 'Priority',
+          workDetailDueDate: 'Due date',
+          workDetailMilestone: 'Linked milestone',
+          workDetailNoMilestone: 'None (retainer or unlinked)',
+          workDetailMilestoneNote: 'Advisory link only. Task state never auto-verifies milestone points — {project} remains {percent}% verified until separate milestone approval.',
+          workDetailMilestoneRetainerNote: 'Advisory link only. Period retainer KPIs are tracked separately from task counts.',
+          workDetailMilestoneUnknownNote: 'Advisory link only. Project baseline is unapproved so verified progress stays Unknown.',
+          workDetailBlockerHeading: 'Required blocker',
+          workDetailNoBlocker: 'No active required blockers on this task.',
+          workDetailBlockerGate: 'Completion gate locked: cannot submit review or mark Done while required blocker is unresolved.',
+          workDetailBlockerRedaction: 'Never place credentials or secrets inside blocker notes or evidence.',
+          workDetailDepsHeading: 'Dependencies',
+          workDetailWaitingDep: 'Waiting dependency',
+          workDetailDepUnmet: '{code} is not accepted yet ({status}). Backlog task cannot start.',
+          workDetailDepMet: '{code} reached accepted Done.',
+          workDetailBlocksHeading: 'Blocks downstream work',
+          workDetailNoDeps: 'No finish-to-start prerequisites linked.',
+          workDetailCriteriaHeading: 'Acceptance criteria (read-only)',
+          workDetailCriteriaNote: 'Checklist progress is read-only in Batch A and never auto-marks a task Done.',
+          workDetailCriteriaMet: 'Checked',
+          workDetailCriteriaPending: 'Pending',
+          workDetailEvidenceHeading: 'Evidence context (read-only)',
+          workDetailEvidenceNone: 'No evidence attached yet. Upload & revision pinning are scheduled for Batch C.',
+          workDetailEvidenceAvailable: 'Available',
+          workDetailEvidenceFailed: 'Upload failed (not counted)',
+          workDetailReviewHeading: 'Independent review context',
+          workDetailReviewNoSelf: 'Independent reviewer required — assignee cannot self-approve.',
+          workDetailReviewPending: 'Review request {reqId} awaiting decision from {reviewer}.',
+          workDetailReviewDone: 'Accepted via independent review. Verified project progress remains tracked separately.',
+          workDetailReviewNotStarted: 'Not submitted for review yet. Submission & reviewer queue are scheduled for Batch C.',
+          workDetailReviewNone: 'No independent reviewer assigned.',
+          workDetailReadOnlyBanner: 'Batch A preview · Task creation, edits, blocker resolution, evidence upload, and review actions are deferred to Batches B–C.',
+          workDeferredActionNotice: 'This action is intentionally deferred beyond Batch A (My Work, All Tasks, and read-only Contextual Task Detail) and will be delivered in its approved follow-up batch.',
+          workTaskStatusBannerBlocked: 'Execution status remains {status}; Blocked is tracked independently.',
+          workOwnerMyWorkNote: 'Showing tasks assigned directly to Nadia Kusuma. Use All Tasks to inspect all {count} authorized portfolio tasks.',
+          workMemberScopeNote: '{shown} authorized tasks in scope · Northstar verified progress stays {percent}% (separate from task counts).',
+          workPriorityLabel_P0: 'P0 / Urgent',
+          workPriorityLabel_P1: 'P1 / High',
+          workPriorityLabel_P2: 'P2 / Medium',
+          workPriorityLabel_P3: 'P3 / Low',
+          workManageDepsDeferred: 'Manage dependencies',
+          workAttachEvidenceDeferred: 'Attach evidence',
+          workEditTaskDeferred: 'Edit task'
         },
         id: {
           brand: 'DotTeam',
@@ -3318,7 +4374,136 @@
           accessDeniedTitle: 'Akses dibatasi untuk role demo saat ini',
           accessDeniedDesc: 'State simulasi ini menunjukkan cara DotTeam menjelaskan batas akses saat Member membuka area khusus Owner. Ini hanya simulasi frontend, bukan sistem keamanan nyata.',
           switchToOwner: 'Pindah ke Owner',
-          returnNormal: 'Kembali ke tampilan normal'
+          returnNormal: 'Kembali ke tampilan normal',
+          /* Task & Work Studio V1 — Batch A (ID-ID Natural Hybrid) */
+          screenWorkTitle: 'Work',
+          screenWorkShort: 'Work',
+          workMetaScopeMember: 'Raka Pratama · Scope terotorisasi · Per 15 Des 2026',
+          workMetaScopeOwner: 'Nadia Kusuma · Akses seluruh portfolio · Per 15 Des 2026',
+          workTabMyWork: 'My Work',
+          workTabAllTasks: 'All Tasks',
+          workTabBoardDeferred: 'Board',
+          workTabTableDeferred: 'Table',
+          workTabCalendarDeferred: 'Calendar',
+          workTabSavedViewsDeferred: 'Saved Views',
+          workTabReviewQueueDeferred: 'Review Queue',
+          workNewTaskDeferred: 'Buat task',
+          workOpenCountSingle: '{count} task aktif ditugaskan',
+          workOpenCountPlural: '{count} task aktif ditugaskan',
+          workScopedCountSingle: '{count} task · Scope terotorisasi · Per 15 Des 2026',
+          workScopedCountPlural: '{count} task · Scope terotorisasi · Per 15 Des 2026',
+          workFilteredCount: 'Menampilkan {shown} dari {total} task terotorisasi',
+          workGroupOverdue: 'Terlambat',
+          workGroupToday: 'Hari ini',
+          workGroupUpcoming: 'Mendatang',
+          workGroupUnscheduled: 'Belum terjadwal',
+          workGroupCompleted: 'Selesai & ditutup',
+          workGroupEmptyUnscheduled: 'Tidak ada task ditugaskan tanpa jadwal pada scope ini.',
+          workNextActionHeading: 'Aksi berikutnya yang siap',
+          workNextActionSub: 'Mengecualikan Done, Canceled, Backlog, belum ditugaskan, terblokir, dan prasyarat belum selesai.',
+          workOpenNextTask: 'Buka task berikutnya',
+          workInspectBlockedTask: 'Periksa task terblokir',
+          workRequiredBlockerAlert: 'Blocker wajib aktif',
+          workRequiredBlockerHint: '{code} tetap berstatus In Progress dengan blocker {blockerId} terbuka. Selesaikan sebelum review.',
+          workReadyListHeading: 'Siap dikerjakan',
+          workWaitingReviewHeading: 'Menunggu review',
+          workWaitingReviewHint: 'Tidak ada aksi eksekusi baru sampai keputusan review independen keluar.',
+          workWaitingDepHeading: 'Menunggu dependency',
+          workWaitingDepHint: '{code} mensyaratkan {depCode} mencapai Done terlebih dulu.',
+          workNoEligibleNext: 'Belum ada task yang langsung siap dikerjakan di antrean Anda.',
+          workUnassignedExcludedNote: 'Task yang belum ditugaskan hanya tampil di All Tasks — tidak pernah masuk penugasan pribadi.',
+          workShowCompleted: 'Tampilkan selesai ({count})',
+          workHideCompleted: 'Sembunyikan selesai ({count})',
+          workSearchPlaceholder: 'Cari task berdasarkan ID, judul, project, atau assignee…',
+          workFilterProject: 'Project',
+          workFilterAllProjects: 'Semua project terotorisasi',
+          workFilterStatus: 'Status',
+          workFilterAllStatuses: 'Semua status',
+          workFilterPriority: 'Prioritas',
+          workFilterAllPriorities: 'Semua prioritas',
+          workFilterAssignee: 'Assignee',
+          workFilterAllAssignees: 'Semua assignee',
+          workFilterAssignedToMe: 'Ditugaskan ke saya',
+          workFilterUnassigned: 'Belum ditugaskan saja',
+          workFilterBlockedOnly: 'Terblokir saja',
+          workSortLabel: 'Urutkan',
+          workSortPriority: 'Prioritas (P0–P3)',
+          workSortDue: 'Jatuh tempo',
+          workSortStatus: 'Status eksekusi',
+          workSortCode: 'ID Task',
+          workResetFilters: 'Reset filter',
+          workColTask: 'ID / Task',
+          workColAssignee: 'Assignee',
+          workColPriority: 'Pri.',
+          workColStatus: 'Status',
+          workColDue: 'Tempo',
+          workUnassignedLabel: 'Belum ditugaskan',
+          workUnscheduledLabel: 'Belum terjadwal',
+          workOpenTask: 'Buka task',
+          workViewInMyWork: 'Buka My Work',
+          workViewProjectTasks: 'Lihat task project ({count})',
+          workEmptyAssignedTitle: 'Belum ada task ditugaskan',
+          workEmptyAssignedDesc: 'Tidak ada task yang ditugaskan ke persona ini pada scope workspace saat ini. Task di luar izin tidak pernah disubstitusi.',
+          workEmptyAssignedAction: 'Lihat All Tasks',
+          workNoMatchingTasksTitle: 'Tidak ada task yang sesuai',
+          workNoMatchingTasksDesc: 'Coba ubah kata kunci pencarian, filter status, prioritas, atau project.',
+          workRestrictedTaskTitle: 'Akses task dibatasi',
+          workRestrictedTaskDesc: 'Task ini milik project di luar scope peran Anda. Judul dan metadata yang dibatasi tidak ditampilkan.',
+          workBackToWork: 'Kembali ke Work',
+          workBackToMyWork: 'Kembali ke My Work',
+          workBackToAllTasks: 'Kembali ke All Tasks',
+          workExpandFullDetail: 'Detail penuh',
+          workCollapseToPeek: 'Panel samping',
+          workDetailSubtitle: 'Detail Batch A (read-only) · Mutasi dijadwalkan di Batch B–C',
+          workDetailOutcome: 'Outcome & deskripsi',
+          workDetailProperties: 'Properti',
+          workDetailStableId: 'ID record stabil',
+          workDetailProject: 'Project',
+          workDetailAssignee: 'Penanggung jawab',
+          workDetailReviewer: 'Reviewer independen',
+          workDetailPriority: 'Prioritas',
+          workDetailDueDate: 'Jatuh tempo',
+          workDetailMilestone: 'Milestone terkait',
+          workDetailNoMilestone: 'Tidak ada (retainer atau belum ditautkan)',
+          workDetailMilestoneNote: 'Tautan bersifat informatif. Status task tidak otomatis memverifikasi poin milestone — {project} tetap {percent}% terverifikasi hingga approval milestone terpisah.',
+          workDetailMilestoneRetainerNote: 'Tautan bersifat informatif. KPI retainer periode dilacak terpisah dari jumlah task.',
+          workDetailMilestoneUnknownNote: 'Tautan bersifat informatif. Baseline project belum disetujui sehingga progress terverifikasi tetap Belum diketahui.',
+          workDetailBlockerHeading: 'Blocker wajib',
+          workDetailNoBlocker: 'Tidak ada blocker wajib yang aktif pada task ini.',
+          workDetailBlockerGate: 'Gerbang penyelesaian terkunci: tidak dapat submit review atau menandai Done selama blocker wajib belum selesai.',
+          workDetailBlockerRedaction: 'Jangan pernah menyimpan kredensial atau secret di catatan blocker atau bukti.',
+          workDetailDepsHeading: 'Dependency',
+          workDetailWaitingDep: 'Menunggu dependency',
+          workDetailDepUnmet: '{code} belum diterima ({status}). Task Backlog belum memenuhi syarat mulai.',
+          workDetailDepMet: '{code} sudah mencapai status Done yang disetujui.',
+          workDetailBlocksHeading: 'Menghambat pekerjaan lanjutan',
+          workDetailNoDeps: 'Tidak ada prasyarat finish-to-start yang tertaut.',
+          workDetailCriteriaHeading: 'Kriteria penerimaan (read-only)',
+          workDetailCriteriaNote: 'Checklist bersifat read-only pada Batch A dan tidak pernah otomatis menandai task Done.',
+          workDetailCriteriaMet: 'Terpenuhi',
+          workDetailCriteriaPending: 'Belum',
+          workDetailEvidenceHeading: 'Konteks evidence (read-only)',
+          workDetailEvidenceNone: 'Belum ada evidence terlampir. Upload & pinning revisi dijadwalkan pada Batch C.',
+          workDetailEvidenceAvailable: 'Tersedia',
+          workDetailEvidenceFailed: 'Upload gagal (tidak dihitung)',
+          workDetailReviewHeading: 'Konteks review independen',
+          workDetailReviewNoSelf: 'Reviewer independen wajib — assignee tidak dapat menyetujui pekerjaannya sendiri.',
+          workDetailReviewPending: 'Permintaan review {reqId} menunggu keputusan dari {reviewer}.',
+          workDetailReviewDone: 'Diterima melalui review independen. Progress terverifikasi project tetap dicatat terpisah.',
+          workDetailReviewNotStarted: 'Belum diajukan untuk review. Submission & Review Queue dijadwalkan pada Batch C.',
+          workDetailReviewNone: 'Belum ada reviewer independen ditugaskan.',
+          workDetailReadOnlyBanner: 'Preview Batch A · Pembuatan task, edit, penyelesaian blocker, upload evidence, dan keputusan review ditunda ke Batch B–C.',
+          workDeferredActionNotice: 'Aksi ini sengaja ditunda di luar cakupan Batch A (My Work, All Tasks, dan Contextual Task Detail read-only) dan akan hadir pada batch lanjutan yang disetujui.',
+          workTaskStatusBannerBlocked: 'Status eksekusi tetap {status}; status Blocked dilacak secara independen.',
+          workOwnerMyWorkNote: 'Menampilkan task yang ditugaskan langsung ke Nadia Kusuma. Buka All Tasks untuk melihat seluruh {count} task portfolio terotorisasi.',
+          workMemberScopeNote: '{shown} task terotorisasi dalam scope · Progress terverifikasi Northstar tetap {percent}% (terpisah dari jumlah task).',
+          workPriorityLabel_P0: 'P0 / Mendesak',
+          workPriorityLabel_P1: 'P1 / Tinggi',
+          workPriorityLabel_P2: 'P2 / Sedang',
+          workPriorityLabel_P3: 'P3 / Rendah',
+          workManageDepsDeferred: 'Kelola dependency',
+          workAttachEvidenceDeferred: 'Lampirkan evidence',
+          workEditTaskDeferred: 'Edit task'
         }
       };
 
@@ -3779,103 +4964,372 @@
         }
       ];
 
-      // Canonical task model: priority P0-P3, canonical status (backlog|ready|in_progress|in_review|done|canceled),
-      // and separate boolean `blocked` flag so blocked state is never conflated with lifecycle status.
-      const INITIAL_MEMBER_TASKS = [
+      /* ==============================================================
+         2B. UNIFIED TASK & WORK STUDIO RECORDS (OPTION 1 — SINGLE SOURCE)
+         Canonical reference date: 2026-12-15 (PDF Task & Work Studio V1).
+         8 PDF fixture tasks (Member scope) + BPT-012 (Owner-only isolation).
+         ============================================================== */
+      const AS_OF_ISO = '2026-12-15';
+
+      const CANONICAL_TASK_STATUSES = [
+        'backlog',
+        'ready',
+        'in_progress',
+        'in_review',
+        'done',
+        'canceled'
+      ];
+
+      const TASK_STATUS_RANK = {
+        in_progress: 0,
+        ready: 1,
+        backlog: 2,
+        in_review: 3,
+        done: 4,
+        canceled: 5
+      };
+
+      const ACTORS = {
+        nadia: { id: 'nadia', role: 'owner', name: 'Nadia Kusuma', shortName: 'Nadia K.', initials: 'NK' },
+        raka: { id: 'raka', role: 'member', name: 'Raka Pratama', shortName: 'Raka P.', initials: 'RP' },
+        dimas: { id: 'dimas', role: 'member', name: 'Dimas Hartono', shortName: 'Dimas H.', initials: 'DH' },
+        clara: { id: 'clara', role: 'member', name: 'Clara Tan', shortName: 'Clara T.', initials: 'CT' },
+        sinta: { id: 'sinta', role: 'member', name: 'Sinta Wijaya', shortName: 'Sinta W.', initials: 'SW' }
+      };
+
+      const ROLE_ACTOR_ID = {
+        owner: 'nadia',
+        member: 'raka'
+      };
+
+      // Single authoritative runtime task collection (replaces isolated INITIAL_MEMBER_TASKS).
+      const INITIAL_TASKS = [
         {
-          id: 'tsk_2',
-          projectId: 'prj_karta',
+          id: 'task_nsc020',
+          code: 'NSC-020',
+          revision: 2,
+          projectId: 'prj_northstar',
+          milestoneId: 'ms_3',
+          teamId: 'product',
           title: {
-            en: 'Verify manifest CSV export column mapping for Surabaya hub',
-            id: 'Verifikasi pemetaan kolom ekspor CSV manifest hub Surabaya'
+            en: 'Confirm delivery checklist',
+            id: 'Konfirmasi checklist delivery'
           },
           note: {
-            en: 'Operations flagged timezone offset on night-shift timestamps before depot rollout.',
-            id: 'Team Operations melaporkan selisih zona waktu pada timestamp shift malam sebelum rollout depo.'
+            en: 'Confirm sprint 4 release prerequisites and QA sign-off items for Northstar Commerce.',
+            id: 'Konfirmasi prasyarat rilis sprint 4 dan item sign-off QA untuk Northstar Commerce.'
           },
           priority: 'P1',
-          dueIso: '2026-12-16',
-          due: { en: 'Today, 17:00', id: 'Hari ini, 17.00' },
-          status: 'in_progress',
+          dueIso: '2026-12-12',
+          due: { en: '12 Dec', id: '12 Des' },
+          status: 'ready',
+          assigneeId: 'raka',
+          reviewerId: 'nadia',
+          reviewRequired: true,
           blocked: false,
-          blockerReason: null
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_nsc020_1', text: { en: 'Release scope aligned with Product lead', id: 'Scope rilis selaras dengan lead Product' }, met: true },
+            { id: 'c_nsc020_2', text: { en: 'Staging QA checklist confirmed', id: 'Checklist QA staging terkonfirmasi' }, met: false }
+          ],
+          evidence: [],
+          reviewRequestId: null
         },
         {
-          id: 'tsk_1',
+          id: 'task_nsc021',
+          code: 'NSC-021',
+          revision: 3,
           projectId: 'prj_northstar',
+          milestoneId: 'ms_3',
+          teamId: 'engineering',
           title: {
-            en: 'Finalize checkout webhook retry queue & idempotency guard',
-            id: 'Finalisasi antrean retry webhook checkout & idempotency guard'
+            en: 'Resolve sandbox access',
+            id: 'Selesaikan akses sandbox'
           },
           note: {
-            en: 'Core retry logic ready; integration test blocked on vendor sandbox webhook secret.',
-            id: 'Logika retry utama siap; uji integrasi terblokir menunggu secret webhook sandbox vendor.'
+            en: 'Restore third-party payment sandbox access and capture redacted verification receipt without exposing credentials.',
+            id: 'Pulihkan akses sandbox penyedia pembayaran pihak ketiga dan simpan bukti verifikasi teredaksi tanpa menampilkan kredensial.'
           },
           priority: 'P0',
-          dueIso: '2026-12-16',
-          due: { en: 'Dec 16', id: '16 Des' },
+          dueIso: '2026-12-15',
+          due: { en: '15 Dec', id: '15 Des' },
           status: 'in_progress',
+          assigneeId: 'raka',
+          reviewerId: 'nadia',
+          reviewRequired: true,
           blocked: true,
           blockerReason: {
-            en: 'Blocked on third-party payment sandbox webhook secret (4 days open).',
-            id: 'Blocked menunggu secret webhook sandbox dari vendor pembayaran (4 hari berjalan).'
-          }
+            en: 'Required blocker BL-021: Sandbox provider access unavailable. Owner: integration lead. Follow-up: 15 Dec. Checkout integration cannot start.',
+            id: 'Blocker wajib BL-021: Akses sandbox penyedia belum tersedia. Penanggung jawab: integration lead. Follow-up: 15 Des. Integrasi checkout belum dapat dimulai.'
+          },
+          blockers: [
+            {
+              id: 'BL-021',
+              title: { en: 'Sandbox provider access unavailable', id: 'Akses sandbox penyedia belum tersedia' },
+              detail: {
+                en: 'Owner: integration lead. Follow-up: 15 Dec. Checkout integration (NSC-026) cannot start until resolved and independently accepted.',
+                id: 'Penanggung jawab: integration lead. Follow-up: 15 Des. Integrasi checkout (NSC-026) belum dapat dimulai sampai selesai dan diterima secara independen.'
+              },
+              required: true,
+              resolved: false
+            }
+          ],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_nsc021_1', text: { en: 'Access restored and checked', id: 'Akses dipulihkan dan diverifikasi' }, met: false },
+            { id: 'c_nsc021_2', text: { en: 'Redacted access verification evidence', id: 'Bukti verifikasi akses teredaksi' }, met: false }
+          ],
+          evidence: [],
+          reviewRequestId: null
         },
         {
-          id: 'tsk_3',
-          projectId: 'prj_sora',
+          id: 'task_krt008',
+          code: 'KRT-008',
+          revision: 2,
+          projectId: 'prj_karta',
+          milestoneId: 'ms_k3',
+          teamId: 'engineering',
           title: {
-            en: 'Ship experiment #4 pricing toggle guardrails',
-            id: 'Rilis guardrail eksperimen #4 toggle harga'
+            en: 'Review campaign tracking',
+            id: 'Review tracking campaign'
           },
           note: {
-            en: 'Final item needed to reach 4/4 period KPIs for Cycle 08.',
-            id: 'Item terakhir untuk mencapai 4/4 KPI periode Siklus 08.'
-          },
-          priority: 'P2',
-          dueIso: '2026-12-18',
-          due: { en: 'Dec 18', id: '18 Des' },
-          status: 'ready',
-          blocked: false,
-          blockerReason: null
-        },
-        {
-          id: 'tsk_4',
-          projectId: 'prj_northstar',
-          title: {
-            en: 'Prepare API schema diff summary for Owner sign-off',
-            id: 'Siapkan ringkasan diff skema API untuk review Owner'
-          },
-          note: {
-            en: 'Submitted and awaiting Managing Partner review.',
-            id: 'Sudah dikirim dan menunggu review Managing Partner.'
-          },
-          priority: 'P2',
-          dueIso: '2026-12-15',
-          due: { en: 'Dec 15', id: '15 Des' },
-          status: 'in_review',
-          blocked: false,
-          blockerReason: null
-        },
-        {
-          id: 'tsk_5',
-          projectId: 'prj_northstar',
-          title: {
-            en: 'Complete cart tax calculation regression suite',
-            id: 'Selesaikan uji regresi kalkulasi pajak keranjang'
-          },
-          note: {
-            en: 'Completed and merged; excluded from active eligible queue.',
-            id: 'Sudah selesai dan di-merge; tidak masuk antrean aktif.'
+            en: 'Verify event tracking schema and dispatch telemetry tags before Surabaya hub expansion.',
+            id: 'Verifikasi skema tracking event dan tag telemetri dispatch sebelum ekspansi hub Surabaya.'
           },
           priority: 'P1',
-          dueIso: '2026-12-14',
-          due: { en: 'Dec 14', id: '14 Des' },
-          status: 'done',
+          dueIso: '2026-12-16',
+          due: { en: '16 Dec', id: '16 Des' },
+          status: 'ready',
+          assigneeId: 'raka',
+          reviewerId: 'dimas',
+          reviewRequired: true,
           blocked: false,
-          blockerReason: null
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_krt008_1', text: { en: 'Dispatch event schema verified', id: 'Skema event dispatch terverifikasi' }, met: true },
+            { id: 'c_krt008_2', text: { en: 'Staging attribution check attached', id: 'Hasil cek atribusi staging terlampir' }, met: false }
+          ],
+          evidence: [
+            { id: 'EV-KRT-r1', name: 'tracking-plan-v1.pdf', state: 'available' }
+          ],
+          reviewRequestId: null
+        },
+        {
+          id: 'task_nsc026',
+          code: 'NSC-026',
+          revision: 4,
+          projectId: 'prj_northstar',
+          milestoneId: 'ms_3',
+          teamId: 'engineering',
+          title: {
+            en: 'Validate checkout integration',
+            id: 'Validasi integrasi checkout'
+          },
+          note: {
+            en: 'Confirm checkout behavior with reproducible sandbox tests once required prerequisite NSC-021 is accepted.',
+            id: 'Pastikan perilaku checkout dengan uji sandbox yang dapat direproduksi setelah prasyarat wajib NSC-021 disetujui.'
+          },
+          priority: 'P1',
+          dueIso: '2026-12-16',
+          due: { en: '16 Dec', id: '16 Des' },
+          status: 'backlog',
+          assigneeId: 'raka',
+          reviewerId: 'nadia',
+          reviewRequired: true,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: ['task_nsc021'],
+          criteria: [
+            { id: 'c_nsc026_1', text: { en: 'Payment request validated', id: 'Request pembayaran tervalidasi' }, met: false },
+            { id: 'c_nsc026_2', text: { en: 'Failure scenarios tested', id: 'Skenario kegagalan telah diuji' }, met: false },
+            { id: 'c_nsc026_3', text: { en: 'QA evidence attached', id: 'Evidence QA terlampir' }, met: false }
+          ],
+          evidence: [
+            { id: 'EV-CONTRACT-r1', name: 'api-contract.pdf', state: 'available' }
+          ],
+          reviewRequestId: null
+        },
+        {
+          id: 'task_nsc025',
+          code: 'NSC-025',
+          revision: 2,
+          projectId: 'prj_northstar',
+          milestoneId: 'ms_3',
+          teamId: 'engineering',
+          title: {
+            en: 'Prepare API integration tests',
+            id: 'Siapkan pengujian integrasi API'
+          },
+          note: {
+            en: 'Draft reproducible contract and negative-path API tests for Northstar checkout endpoints.',
+            id: 'Susun uji kontrak API dan skenario negatif yang dapat direproduksi untuk endpoint checkout Northstar.'
+          },
+          priority: 'P1',
+          dueIso: '2026-12-18',
+          due: { en: '18 Dec', id: '18 Des' },
+          status: 'backlog',
+          assigneeId: 'raka',
+          reviewerId: 'nadia',
+          reviewRequired: true,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_nsc025_1', text: { en: 'Negative-path assertions documented', id: 'Assertion skenario negatif terdokumentasi' }, met: false },
+            { id: 'c_nsc025_2', text: { en: 'Fixtures free of real credentials', id: 'Fixture bebas kredensial asli' }, met: false }
+          ],
+          evidence: [],
+          reviewRequestId: null
+        },
+        {
+          id: 'task_sra014',
+          code: 'SRA-014',
+          revision: 3,
+          projectId: 'prj_sora',
+          milestoneId: null,
+          teamId: 'engineering',
+          title: {
+            en: 'Submit monthly report',
+            id: 'Kirim laporan bulanan'
+          },
+          note: {
+            en: 'Cycle 08 engineering telemetry summary submitted for Sora Mobility executive KPI review.',
+            id: 'Ringkasan telemetri engineering Siklus 08 telah dikirim untuk review KPI eksekutif Sora Mobility.'
+          },
+          priority: 'P2',
+          dueIso: '2026-12-19',
+          due: { en: '19 Dec', id: '19 Des' },
+          status: 'in_review',
+          assigneeId: 'raka',
+          reviewerId: 'clara',
+          reviewRequired: true,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_sra014_1', text: { en: 'Core Web Vitals SLA summary verified', id: 'Ringkasan SLA Core Web Vitals terverifikasi' }, met: true },
+            { id: 'c_sra014_2', text: { en: 'Booking funnel telemetry attached', id: 'Telemetri funnel booking terlampir' }, met: true }
+          ],
+          evidence: [
+            { id: 'EV-SRA-r1', name: 'cycle-08-telemetry-report.pdf', state: 'available' }
+          ],
+          reviewRequestId: 'RV-SRA-01'
+        },
+        {
+          id: 'task_krt006',
+          code: 'KRT-006',
+          revision: 4,
+          projectId: 'prj_karta',
+          milestoneId: 'ms_k2',
+          teamId: 'engineering',
+          title: {
+            en: 'Validate Meta Pixel events',
+            id: 'Validasi event Meta Pixel'
+          },
+          note: {
+            en: 'Completed and accepted via independent review; excluded from active eligible queue.',
+            id: 'Selesai dan disetujui lewat review independen; dikecualikan dari antrean aktif.'
+          },
+          priority: 'P2',
+          dueIso: '2026-12-14',
+          due: { en: '14 Dec', id: '14 Des' },
+          status: 'done',
+          assigneeId: 'raka',
+          reviewerId: 'dimas',
+          reviewRequired: true,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_krt006_1', text: { en: 'Event ID deduplication verified', id: 'Deduplikasi event ID terverifikasi' }, met: true },
+            { id: 'c_krt006_2', text: { en: 'Reviewer decision receipt recorded', id: 'Tanda terima keputusan reviewer tercatat' }, met: true }
+          ],
+          evidence: [
+            { id: 'EV-KRT-PIX-r1', name: 'pixel-dedup-audit.json', state: 'available' }
+          ],
+          reviewRequestId: 'RV-KRT-06'
+        },
+        {
+          id: 'task_nsc030',
+          code: 'NSC-030',
+          revision: 1,
+          projectId: 'prj_northstar',
+          milestoneId: null,
+          teamId: 'product',
+          title: {
+            en: 'Document support checklist',
+            id: 'Dokumentasikan checklist support'
+          },
+          note: {
+            en: 'Unassigned and unscheduled backlog task awaiting triage; must not appear in personal My Work assignments.',
+            id: 'Task backlog belum ditugaskan dan belum terjadwal menunggu triase; tidak boleh tampil di penugasan pribadi My Work.'
+          },
+          priority: 'P2',
+          dueIso: null,
+          due: { en: 'Unscheduled', id: 'Belum terjadwal' },
+          status: 'backlog',
+          assigneeId: null,
+          reviewerId: 'nadia',
+          reviewRequired: false,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_nsc030_1', text: { en: 'Accountable owner assigned before Ready', id: 'Penanggung jawab ditetapkan sebelum Ready' }, met: false },
+            { id: 'c_nsc030_2', text: { en: 'Support escalation contacts confirmed', id: 'Kontak eskalasi support terkonfirmasi' }, met: false }
+          ],
+          evidence: [],
+          reviewRequestId: null
+        },
+        {
+          id: 'task_bpt012',
+          code: 'BPT-012',
+          revision: 2,
+          projectId: 'prj_bumipay',
+          milestoneId: 'ms_b3',
+          teamId: 'finance',
+          title: {
+            en: 'Verify Q4 treasury reconciliation sign-off',
+            id: 'Verifikasi sign-off rekonsiliasi treasury Q4'
+          },
+          note: {
+            en: 'Owner-only treasury closing verification with BumiPay Financial controller before Q4 archive.',
+            id: 'Verifikasi penutupan treasury khusus Owner bersama controller BumiPay Financial sebelum arsip Q4.'
+          },
+          priority: 'P1',
+          dueIso: '2026-12-15',
+          due: { en: '15 Dec', id: '15 Des' },
+          status: 'ready',
+          assigneeId: 'nadia',
+          reviewerId: null,
+          reviewRequired: false,
+          blocked: false,
+          blockerReason: null,
+          blockers: [],
+          dependsOn: [],
+          criteria: [
+            { id: 'c_bpt012_1', text: { en: 'Daily settlement ledger package attached', id: 'Paket buku besar settlement harian terlampir' }, met: true },
+            { id: 'c_bpt012_2', text: { en: 'Client controller closing archive confirmed', id: 'Arsip penutupan controller klien terkonfirmasi' }, met: false }
+          ],
+          evidence: [
+            { id: 'EV-BPT-r1', name: 'q4-settlement-summary.pdf', state: 'available' }
+          ],
+          reviewRequestId: null
         }
       ];
+
+      // Derived read-only view for backward-compatible DotTeamCore API (zero duplicate runtime store).
+      const INITIAL_MEMBER_TASKS = INITIAL_TASKS.filter((tk) => tk.assigneeId === 'raka');
 
       const INITIAL_MEMBER_BLOCKERS = [
         {
@@ -3989,6 +5443,8 @@
           next.createFormError = '';
           next.createDraft = null;
         }
+
+        sanitizeWorkStateForRole(next, normalizedRole, roleChanged);
 
         next.toast = null;
         return next;
@@ -4143,41 +5599,253 @@
         };
       }
 
-      function getNextEligibleTask(tasks) {
+      /* ==============================================================
+         3B. UNIFIED TASK & WORK DOMAIN LOGIC (SHARED PURE LAYER)
+         ============================================================== */
+      function getActiveActor(role) {
+        const actorId = ROLE_ACTOR_ID[role === 'owner' ? 'owner' : 'member'] || 'raka';
+        return ACTORS[actorId] || ACTORS.raka;
+      }
+
+      function getActorById(actorId) {
+        if (!actorId) return null;
+        return ACTORS[actorId] || null;
+      }
+
+      function isTaskAuthorized(task, role, projects) {
+        if (!task || !task.projectId) return false;
+        const list = Array.isArray(projects) ? projects : INITIAL_PROJECTS;
+        const project = list.find((p) => p.id === task.projectId);
+        if (!project) return false;
+        return isProjectAuthorized(project, role);
+      }
+
+      function getVisibleTasks(tasks, role, projects) {
+        if (!Array.isArray(tasks)) return [];
+        const projList = Array.isArray(projects) ? projects : INITIAL_PROJECTS;
+        return tasks.filter((tk) => isTaskAuthorized(tk, role, projList));
+      }
+
+      function getAssignedTasks(tasks, role, projects, actorIdOverride) {
+        const actorId = actorIdOverride || getActiveActor(role).id;
+        return getVisibleTasks(tasks, role, projects).filter(
+          (tk) => Boolean(tk.assigneeId) && tk.assigneeId === actorId
+        );
+      }
+
+      function getTaskDependencyInfo(task, allTasks) {
+        const deps = Array.isArray(task && task.dependsOn) ? task.dependsOn : [];
+        if (deps.length === 0) {
+          return { hasDeps: false, allMet: true, unmet: [], met: [] };
+        }
+        const pool = Array.isArray(allTasks) ? allTasks : [];
+        const unmet = [];
+        const met = [];
+        for (const depId of deps) {
+          const pred = pool.find((t) => t.id === depId);
+          if (pred && pred.status === 'done') {
+            met.push(pred);
+          } else {
+            unmet.push(pred || { id: depId, code: depId, status: 'unknown' });
+          }
+        }
+        return {
+          hasDeps: true,
+          allMet: unmet.length === 0,
+          unmet,
+          met
+        };
+      }
+
+      function compareTasksByPriorityAndDue(a, b) {
+        const pa = PRIORITY_RANK[a.priority] !== undefined ? PRIORITY_RANK[a.priority] : 99;
+        const pb = PRIORITY_RANK[b.priority] !== undefined ? PRIORITY_RANK[b.priority] : 99;
+        if (pa !== pb) return pa - pb;
+        const da = a.dueIso ? Date.parse(a.dueIso) : Number.MAX_SAFE_INTEGER;
+        const db = b.dueIso ? Date.parse(b.dueIso) : Number.MAX_SAFE_INTEGER;
+        const va = Number.isFinite(da) ? da : Number.MAX_SAFE_INTEGER;
+        const vb = Number.isFinite(db) ? db : Number.MAX_SAFE_INTEGER;
+        if (va !== vb) return va - vb;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      }
+
+      function getNextEligibleTask(tasks, allTasks) {
         const list = Array.isArray(tasks) ? tasks : [];
+        const refPool = Array.isArray(allTasks) ? allTasks : list;
         const openTasks = list.filter((tk) => tk && !CLOSED_TASK_STATUSES.includes(tk.status));
         const completed = list.filter((tk) => tk && CLOSED_TASK_STATUSES.includes(tk.status));
 
-        const sortByPriorityAndDue = (a, b) => {
-          const pa = PRIORITY_RANK[a.priority] !== undefined ? PRIORITY_RANK[a.priority] : 99;
-          const pb = PRIORITY_RANK[b.priority] !== undefined ? PRIORITY_RANK[b.priority] : 99;
-          if (pa !== pb) return pa - pb;
-          const da = a.dueIso ? Date.parse(a.dueIso) : Number.MAX_SAFE_INTEGER;
-          const db = b.dueIso ? Date.parse(b.dueIso) : Number.MAX_SAFE_INTEGER;
-          if (Number.isFinite(da) && Number.isFinite(db) && da !== db) return da - db;
-          return String(a.id || '').localeCompare(String(b.id || ''));
-        };
+        const actionable = [];
+        const blocked = [];
+        const inReview = [];
+        const notReady = [];
 
-        const actionable = openTasks
-          .filter((tk) => !tk.blocked && tk.status !== 'in_review')
-          .sort(sortByPriorityAndDue);
-        const blocked = openTasks
-          .filter((tk) => Boolean(tk.blocked))
-          .sort(sortByPriorityAndDue);
-        const inReview = openTasks
-          .filter((tk) => !tk.blocked && tk.status === 'in_review')
-          .sort(sortByPriorityAndDue);
+        for (const tk of openTasks) {
+          const isExplicitlyUnassigned = Object.prototype.hasOwnProperty.call(tk, 'assigneeId') && !tk.assigneeId;
+          const depInfo = getTaskDependencyInfo(tk, refPool);
+
+          if (tk.blocked) {
+            blocked.push(tk);
+          } else if (tk.status === 'in_review') {
+            inReview.push(tk);
+          } else if (tk.status === 'backlog' || !depInfo.allMet || isExplicitlyUnassigned) {
+            notReady.push(tk);
+          } else {
+            actionable.push(tk);
+          }
+        }
+
+        actionable.sort(compareTasksByPriorityAndDue);
+        blocked.sort(compareTasksByPriorityAndDue);
+        inReview.sort(compareTasksByPriorityAndDue);
+        notReady.sort(compareTasksByPriorityAndDue);
 
         if (actionable.length > 0) {
-          return { nextTask: actionable[0], bucket: 'actionable', actionable, blocked, inReview, completed };
+          return { nextTask: actionable[0], bucket: 'actionable', actionable, blocked, inReview, notReady, completed };
         }
         if (blocked.length > 0) {
-          return { nextTask: blocked[0], bucket: 'blocked', actionable, blocked, inReview, completed };
+          return { nextTask: blocked[0], bucket: 'blocked', actionable, blocked, inReview, notReady, completed };
         }
         if (inReview.length > 0) {
-          return { nextTask: inReview[0], bucket: 'in_review', actionable, blocked, inReview, completed };
+          return { nextTask: inReview[0], bucket: 'in_review', actionable, blocked, inReview, notReady, completed };
         }
-        return { nextTask: null, bucket: null, actionable, blocked, inReview, completed };
+        return { nextTask: null, bucket: null, actionable, blocked, inReview, notReady, completed };
+      }
+
+      function groupMyWorkTasks(tasks, asOfIso) {
+        const refIso = asOfIso || AS_OF_ISO;
+        const list = Array.isArray(tasks) ? tasks : [];
+        const groups = {
+          overdue: [],
+          today: [],
+          upcoming: [],
+          unscheduled: [],
+          completed: []
+        };
+
+        for (const tk of list) {
+          if (!tk) continue;
+          // Defensive invariant: unassigned records never enter personal assignment groups.
+          if (Object.prototype.hasOwnProperty.call(tk, 'assigneeId') && !tk.assigneeId) {
+            continue;
+          }
+          if (CLOSED_TASK_STATUSES.includes(tk.status)) {
+            groups.completed.push(tk);
+            continue;
+          }
+          if (!tk.dueIso) {
+            groups.unscheduled.push(tk);
+          } else if (tk.dueIso < refIso) {
+            groups.overdue.push(tk);
+          } else if (tk.dueIso === refIso) {
+            groups.today.push(tk);
+          } else {
+            groups.upcoming.push(tk);
+          }
+        }
+
+        groups.overdue.sort(compareTasksByPriorityAndDue);
+        groups.today.sort(compareTasksByPriorityAndDue);
+        groups.upcoming.sort(compareTasksByPriorityAndDue);
+        groups.unscheduled.sort(compareTasksByPriorityAndDue);
+        groups.completed.sort(compareTasksByPriorityAndDue);
+        return groups;
+      }
+
+      function filterAndSortTasks(tasks, filters, projects, role, lang) {
+        const visible = getVisibleTasks(tasks, role, projects);
+        const query = ((filters && filters.search) || '').trim().toLowerCase();
+        const projectFilter = (filters && filters.project) || 'all';
+        const statusFilter = (filters && filters.status) || 'all';
+        const priorityFilter = (filters && filters.priority) || 'all';
+        const assigneeFilter = (filters && filters.assignee) || 'all';
+        const blockedOnly = Boolean(filters && filters.blockedOnly);
+        const sortBy = (filters && filters.sort) || 'priority';
+        const activeLang = lang === 'id' ? 'id' : 'en';
+        const activeActorId = getActiveActor(role).id;
+        const projList = Array.isArray(projects) ? projects : INITIAL_PROJECTS;
+
+        const filtered = visible.filter((tk) => {
+          if (projectFilter !== 'all' && tk.projectId !== projectFilter) return false;
+          if (statusFilter !== 'all' && tk.status !== statusFilter) return false;
+          if (priorityFilter !== 'all' && tk.priority !== priorityFilter) return false;
+          if (blockedOnly && !tk.blocked) return false;
+          if (assigneeFilter === 'me' && tk.assigneeId !== activeActorId) return false;
+          if (assigneeFilter === 'unassigned' && Boolean(tk.assigneeId)) return false;
+          if (assigneeFilter !== 'all' && assigneeFilter !== 'me' && assigneeFilter !== 'unassigned' && tk.assigneeId !== assigneeFilter) {
+            return false;
+          }
+          if (query) {
+            const prj = projList.find((p) => p.id === tk.projectId);
+            const actor = getActorById(tk.assigneeId);
+            const titleText = tk.title ? (tk.title[activeLang] || tk.title.en || '') : '';
+            const noteText = tk.note ? (tk.note[activeLang] || tk.note.en || '') : '';
+            const blockerText = tk.blockerReason ? (tk.blockerReason[activeLang] || tk.blockerReason.en || '') : '';
+            const haystack = [
+              tk.code,
+              tk.id,
+              titleText,
+              noteText,
+              blockerText,
+              prj ? prj.name : '',
+              prj ? prj.code : '',
+              actor ? actor.name : 'unassigned belum ditugaskan'
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        const sorted = filtered.slice();
+        sorted.sort((a, b) => {
+          if (sortBy === 'due') {
+            const da = a.dueIso ? Date.parse(a.dueIso) : Number.MAX_SAFE_INTEGER;
+            const db = b.dueIso ? Date.parse(b.dueIso) : Number.MAX_SAFE_INTEGER;
+            if (da !== db) return da - db;
+            return compareTasksByPriorityAndDue(a, b);
+          }
+          if (sortBy === 'status') {
+            const sa = TASK_STATUS_RANK[a.status] !== undefined ? TASK_STATUS_RANK[a.status] : 99;
+            const sb = TASK_STATUS_RANK[b.status] !== undefined ? TASK_STATUS_RANK[b.status] : 99;
+            if (sa !== sb) return sa - sb;
+            return compareTasksByPriorityAndDue(a, b);
+          }
+          if (sortBy === 'code') {
+            return String(a.code || a.id).localeCompare(String(b.code || b.id));
+          }
+          return compareTasksByPriorityAndDue(a, b);
+        });
+
+        return sorted;
+      }
+
+      function sanitizeWorkStateForRole(nextState, normalizedRole, roleChanged) {
+        const projects = nextState.projects || INITIAL_PROJECTS;
+        const tasks = nextState.tasks || INITIAL_TASKS;
+
+        if (nextState.selectedTaskId) {
+          const selectedTask = tasks.find((tk) => tk.id === nextState.selectedTaskId);
+          if (!selectedTask || !isTaskAuthorized(selectedTask, normalizedRole, projects)) {
+            nextState.selectedTaskId = null;
+            nextState.taskDetailMode = 'peek';
+            nextState.lastTriggerSelector = null;
+          }
+        }
+
+        if (roleChanged) {
+          nextState.workSearch = '';
+          nextState.workProjectFilter = 'all';
+          nextState.workStatusFilter = 'all';
+          nextState.workPriorityFilter = 'all';
+          nextState.workAssigneeFilter = 'all';
+          nextState.workBlockedOnly = false;
+        } else if (nextState.workProjectFilter && nextState.workProjectFilter !== 'all') {
+          const prj = projects.find((p) => p.id === nextState.workProjectFilter);
+          if (!prj || !isProjectAuthorized(prj, normalizedRole)) {
+            nextState.workProjectFilter = 'all';
+          }
+        }
+        return nextState;
       }
 
       function sortMilestonesByDate(projects) {
@@ -4341,8 +6009,12 @@
         TEAMS,
         MEMBER_SCOPED_TEAMS,
         DEMO_CAPABILITIES,
+        AS_OF_ISO,
+        CANONICAL_TASK_STATUSES,
+        ACTORS,
         INITIAL_PROJECTS,
         INITIAL_DECISIONS,
+        INITIAL_TASKS,
         INITIAL_MEMBER_TASKS,
         INITIAL_MEMBER_BLOCKERS,
         INITIAL_CHECKINS,
@@ -4355,7 +6027,16 @@
         getVisibleProjects,
         filterProjects,
         computePortfolioSummary,
+        getActiveActor,
+        getActorById,
+        isTaskAuthorized,
+        getVisibleTasks,
+        getAssignedTasks,
+        getTaskDependencyInfo,
         getNextEligibleTask,
+        groupMyWorkTasks,
+        filterAndSortTasks,
+        sanitizeWorkStateForRole,
         sortMilestonesByDate,
         formatLocaleDate,
         formatLocaleNumber,
@@ -4372,7 +6053,7 @@
       const state = {
         lang: 'en',
         role: 'owner',
-        screen: 'overview', // 'overview' | 'projects'
+        screen: 'overview', // 'overview' | 'work' | 'projects'
         simState: 'normal', // 'normal' | 'loading' | 'empty' | 'no_results' | 'unknown_data' | 'stale' | 'partial_failure' | 'access_denied'
         sidebarCollapsed: false,
         tabletNavOpen: false,
@@ -4383,8 +6064,21 @@
         healthFilter: 'all',
         viewMode: 'list', // 'list' | 'cards'
 
-        // Contextual detail panel, scroll & focus restoration
+        // Work Studio filters & view state (preserved when opening/closing Task Detail)
+        workView: 'my_work', // 'my_work' | 'all_tasks'
+        workSearch: '',
+        workProjectFilter: 'all',
+        workStatusFilter: 'all',
+        workPriorityFilter: 'all',
+        workAssigneeFilter: 'all',
+        workBlockedOnly: false,
+        workSort: 'priority',
+        workShowCompleted: false,
+
+        // Contextual detail panel (Project or Task), scroll & focus restoration
         selectedProjectId: null,
+        selectedTaskId: null,
+        taskDetailMode: 'peek', // 'peek' | 'full'
         lastTriggerSelector: null,
         lastModalTriggerSelector: null,
         savedMainScrollTop: null,
@@ -4398,10 +6092,10 @@
         deferredActionKey: null,
         mobileControlsOpen: false,
 
-        // Interactive data copies
+        // Interactive data copies (single authoritative task store)
         projects: JSON.parse(JSON.stringify(INITIAL_PROJECTS)),
         decisions: JSON.parse(JSON.stringify(INITIAL_DECISIONS)),
-        memberTasks: JSON.parse(JSON.stringify(INITIAL_MEMBER_TASKS)),
+        tasks: JSON.parse(JSON.stringify(INITIAL_TASKS)),
         memberBlockers: JSON.parse(JSON.stringify(INITIAL_MEMBER_BLOCKERS)),
         checkins: JSON.parse(JSON.stringify(INITIAL_CHECKINS)),
         checkinDraft: '',
@@ -4579,12 +6273,15 @@
          ============================================================== */
       function renderSidebar() {
         const visibleCount = getVisibleProjects(state.projects, state.role).length;
+        const assignedOpenCount = state.simState === 'empty'
+          ? 0
+          : getAssignedTasks(state.tasks, state.role, state.projects)
+              .filter((tk) => !CLOSED_TASK_STATUSES.includes(tk.status)).length;
         const personaName = state.role === 'owner' ? 'Nadia Kusuma' : 'Raka Pratama';
         const personaInitials = state.role === 'owner' ? 'NK' : 'RP';
         const personaRole = state.role === 'owner' ? t('roleOwner') : t('roleMember');
 
         const allDeferredItems = [
-          { key: 'navMyWork', icon: 'work', roles: ['owner', 'member'] },
           { key: 'navInbox', icon: 'inbox', roles: ['owner', 'member'] },
           { key: 'navClientJourney', icon: 'journey', roles: ['owner'] },
           { key: 'navFinance', icon: 'finance', roles: ['owner'] },
@@ -4617,6 +6314,11 @@
                   '<span class="nav-icon">' + ICONS.home + '</span>' +
                   '<span class="nav-label">' + esc(t('navOverview')) + '</span>' +
                 '</button>' +
+                '<button type="button" class="nav-item' + (state.screen === 'work' ? ' is-active' : '') + '" data-action="nav" data-screen="work" aria-current="' + (state.screen === 'work' ? 'page' : 'false') + '" title="' + esc(t('navMyWork')) + '">' +
+                  '<span class="nav-icon">' + ICONS.work + '</span>' +
+                  '<span class="nav-label">' + esc(t('navMyWork')) + '</span>' +
+                  '<span class="nav-meta">' + fmtNum(assignedOpenCount) + '</span>' +
+                '</button>' +
                 '<button type="button" class="nav-item' + (state.screen === 'projects' ? ' is-active' : '') + '" data-action="nav" data-screen="projects" aria-current="' + (state.screen === 'projects' ? 'page' : 'false') + '" title="' + esc(t('navProjects')) + '">' +
                   '<span class="nav-icon">' + ICONS.projects + '</span>' +
                   '<span class="nav-label">' + esc(t('navProjects')) + '</span>' +
@@ -4648,8 +6350,16 @@
       }
 
       function renderHeader() {
-        const title = state.screen === 'overview' ? t('screenOverviewTitle') : t('screenProjectsTitle');
-        const shortTitle = state.screen === 'overview' ? t('screenOverviewShort') : t('screenProjectsShort');
+        const title = state.screen === 'overview'
+          ? t('screenOverviewTitle')
+          : state.screen === 'work'
+            ? t('screenWorkTitle')
+            : t('screenProjectsTitle');
+        const shortTitle = state.screen === 'overview'
+          ? t('screenOverviewShort')
+          : state.screen === 'work'
+            ? t('screenWorkShort')
+            : t('screenProjectsShort');
         const contextNote = state.role === 'owner' ? t('roleOwnerTitle') : t('roleMemberTitle');
         const stateIsCustom = state.simState !== 'normal';
 
@@ -4736,7 +6446,7 @@
               ICONS.home +
               '<span class="mobile-tab-label">' + esc(t('tabHome')) + '</span>' +
             '</button>' +
-            '<button type="button" class="mobile-tab is-deferred" data-action="deferred-module" data-module="navMyWork" aria-label="' + esc(t('navMyWork') + ' (' + t('deferredTag') + ')') + '">' +
+            '<button type="button" class="mobile-tab' + (state.screen === 'work' ? ' is-active' : '') + '" data-action="nav" data-screen="work" aria-current="' + (state.screen === 'work' ? 'page' : 'false') + '">' +
               ICONS.work +
               '<span class="mobile-tab-label">' + esc(t('tabWork')) + '</span>' +
             '</button>' +
@@ -5153,7 +6863,9 @@
           scopedProjects = scopedProjects.filter((p) => computeProjectProgress(p).basis === 'unknown');
         }
         const sortedScopedMilestones = sortMilestonesByDate(scopedProjects);
-        const taskQueue = getNextEligibleTask(state.memberTasks);
+        const visibleMemberTasks = getVisibleTasks(state.tasks, 'member', state.projects);
+        const assignedMemberTasks = getAssignedTasks(state.tasks, 'member', state.projects, 'raka');
+        const taskQueue = getNextEligibleTask(assignedMemberTasks, visibleMemberTasks);
         const nextTask = taskQueue.nextTask;
         const nextTaskProject = nextTask ? scopedProjects.find((p) => p.id === nextTask.projectId) || state.projects.find((p) => p.id === nextTask.projectId && isProjectAuthorized(p, 'member')) : null;
         const nextTaskProjectBlocker = nextTaskProject && Array.isArray(nextTaskProject.blockers)
@@ -5215,8 +6927,9 @@
                   '<div class="focus-footer">' +
                     '<span style="font-size: 0.75rem;color:var(--text-muted)">' + esc(t('assignedScopeNote', { shown: fmtNum(scopedProjects.length), total: fmtNum(scopedProjects.length) })) + '</span>' +
                     '<div class="row-actions">' +
+                      '<button type="button" class="btn btn-primary btn-sm" id="next-task-open" data-action="open-task" data-task-id="' + esc(nextTask.id) + '" data-trigger="#next-task-open">' + esc(t('workOpenTask')) + '</button>' +
                       (nextTaskProject
-                        ? '<button type="button" class="btn btn-primary btn-sm" id="next-task-prj" data-action="open-project" data-project-id="' + esc(nextTaskProject.id) + '" data-trigger="#next-task-prj">' + esc(t('openProject')) + '</button>'
+                        ? '<button type="button" class="btn btn-secondary btn-sm" id="next-task-prj" data-action="open-project" data-project-id="' + esc(nextTaskProject.id) + '" data-trigger="#next-task-prj">' + esc(t('openProject')) + '</button>'
                         : '') +
                       '<button type="button" class="btn btn-deferred btn-sm" id="next-task-submit" data-action="deferred-action" data-deferred-action="submitForReview" aria-label="' + esc(t('submitForReview') + ' (' + t('deferredTag') + ')') + '">' +
                         esc(t('submitForReview')) + ' · ' + esc(t('deferredTag')) +
@@ -5232,6 +6945,7 @@
                 '<section class="section-block">' +
                   '<div class="section-header">' +
                     '<h2 class="section-title">' + esc(t('prioritiesHeading')) + ' <span class="section-count">' + fmtNum(orderedOpenTasks.length) + '</span></h2>' +
+                    '<button type="button" class="text-link-btn" data-action="nav" data-screen="work">' + esc(t('workViewInMyWork')) + '</button>' +
                   '</div>' +
                   '<div class="clean-list">' +
                     orderedOpenTasks.map((tk) => {
@@ -5253,11 +6967,9 @@
                               ? '<div class="task-blocker-note">' + esc(loc(tk.blockerReason)) + '</div>'
                               : '') +
                           '</div>' +
-                          (prj
-                            ? '<div class="row-actions">' +
-                                '<button type="button" class="btn btn-secondary btn-sm" id="tsk-open-' + esc(tk.id) + '" data-action="open-project" data-project-id="' + esc(prj.id) + '" data-trigger="#tsk-open-' + esc(tk.id) + '">' + esc(t('openProject')) + '</button>' +
-                              '</div>'
-                            : '') +
+                          '<div class="row-actions">' +
+                            '<button type="button" class="btn btn-secondary btn-sm" id="tsk-open-' + esc(tk.id) + '" data-action="open-task" data-task-id="' + esc(tk.id) + '" data-trigger="#tsk-open-' + esc(tk.id) + '">' + esc(t('workOpenTask')) + '</button>' +
+                          '</div>' +
                         '</div>'
                       );
                     }).join('') +
@@ -5663,6 +7375,474 @@
       }
 
       /* ==============================================================
+         9B. TASK & WORK STUDIO V1 — BATCH A VIEWS (UI-05 & ALL TASKS)
+         ============================================================== */
+      function renderTaskStatusGlyph(task) {
+        if (task.blocked) {
+          return '<span class="work-glyph work-glyph-blocked" aria-hidden="true">' + ICONS.at_risk + '</span>';
+        }
+        if (task.status === 'done') {
+          return '<span class="work-glyph work-glyph-done" aria-hidden="true">' + ICONS.on_track + '</span>';
+        }
+        if (task.status === 'in_review') {
+          return '<span class="work-glyph work-glyph-review" aria-hidden="true">' +
+            '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2v4c0 3.1-2.1 5.2-5 6-2.9-.8-5-2.9-5-6V4l5-2z"/><path d="M5.8 8.2l1.5 1.5 3-3.2"/></svg>' +
+          '</span>';
+        }
+        if (task.status === 'in_progress') {
+          return '<span class="work-glyph work-glyph-progress" aria-hidden="true">' +
+            '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.2 1.4" stroke-linecap="round"/></svg>' +
+          '</span>';
+        }
+        if (task.status === 'canceled') {
+          return '<span class="work-glyph work-glyph-canceled" aria-hidden="true">' + ICONS.off_track + '</span>';
+        }
+        return '<span class="work-glyph work-glyph-open" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>' +
+        '</span>';
+      }
+
+      function renderTaskStatusPill(status) {
+        return '<span class="work-status-pill work-status-' + esc(status) + '" data-task-status-pill="' + esc(status) + '">' +
+          esc(t('taskStatus_' + status)) +
+        '</span>';
+      }
+
+      function formatTaskDueShort(task) {
+        if (!task || !task.dueIso) return t('workUnscheduledLabel');
+        return fmtDate(task.dueIso, false);
+      }
+
+      function isTaskOverdue(task) {
+        return Boolean(task && task.dueIso && !CLOSED_TASK_STATUSES.includes(task.status) && task.dueIso < AS_OF_ISO);
+      }
+
+      function renderWorkHeader(activeTab, subtitleText) {
+        return (
+          '<div class="page-header-row work-header-row">' +
+            '<div class="page-header-text">' +
+              '<div class="page-meta-strip">' +
+                '<span>' + esc(state.role === 'owner' ? t('workMetaScopeOwner') : t('workMetaScopeMember')) + '</span>' +
+              '</div>' +
+              '<h1 class="page-heading">' + esc(t('screenWorkTitle')) + '</h1>' +
+              '<p class="page-subtitle">' + esc(subtitleText) + '</p>' +
+            '</div>' +
+            '<div class="work-header-actions">' +
+              '<button type="button" id="work-new-task-btn" class="btn btn-deferred btn-sm" data-action="deferred-action" data-deferred-action="workNewTaskDeferred" aria-label="' + esc(t('workNewTaskDeferred') + ' (' + t('deferredTag') + ')') + '">' +
+                ICONS.plus +
+                '<span>' + esc(t('workNewTaskDeferred')) + ' · ' + esc(t('deferredTag')) + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="work-tabs-bar" role="tablist" aria-label="' + esc(t('screenWorkTitle')) + '">' +
+            '<button type="button" role="tab" id="work-tab-my-work" class="work-tab' + (activeTab === 'my_work' ? ' is-active' : '') + '" aria-selected="' + (activeTab === 'my_work') + '" data-action="set-work-view" data-work-view="my_work">' +
+              esc(t('workTabMyWork')) +
+            '</button>' +
+            '<button type="button" role="tab" id="work-tab-all-tasks" class="work-tab' + (activeTab === 'all_tasks' ? ' is-active' : '') + '" aria-selected="' + (activeTab === 'all_tasks') + '" data-action="set-work-view" data-work-view="all_tasks">' +
+              esc(t('workTabAllTasks')) +
+            '</button>' +
+          '</div>'
+        );
+      }
+
+      function renderMyWorkTaskCard(tk, allVisibleTasks, idPrefix) {
+        const prj = state.projects.find((p) => p.id === tk.projectId && isProjectAuthorized(p, state.role));
+        const depInfo = getTaskDependencyInfo(tk, allVisibleTasks);
+        const overdue = isTaskOverdue(tk);
+        const isSelected = state.selectedTaskId === tk.id;
+        const btnId = idPrefix + '-' + tk.id;
+        const isClosed = CLOSED_TASK_STATUSES.includes(tk.status);
+
+        return (
+          '<button type="button" id="' + esc(btnId) + '" class="work-task-card' + (isSelected ? ' is-selected' : '') + (tk.blocked ? ' is-blocked-row' : '') + '" data-action="open-task" data-task-id="' + esc(tk.id) + '" data-task-code="' + esc(tk.code) + '" data-task-status="' + esc(tk.status) + '" data-task-blocked="' + (tk.blocked ? 'true' : 'false') + '" data-trigger="#' + esc(btnId) + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '">' +
+            '<div class="work-task-card-left">' +
+              renderTaskStatusGlyph(tk) +
+              '<div class="work-task-card-main">' +
+                '<div class="work-task-card-title' + (isClosed ? ' task-done-text' : '') + '">' + esc(loc(tk.title)) + '</div>' +
+                '<div class="work-task-card-sub">' +
+                  '<span class="work-code-mono">' + esc(tk.code) + '</span>' +
+                  '<span class="meta-sep" aria-hidden="true">·</span>' +
+                  '<span>' + esc(prj ? prj.name : '') + '</span>' +
+                  (tk.blocked && tk.blockers && tk.blockers[0]
+                    ? '<span class="meta-sep" aria-hidden="true">·</span><span class="work-sub-alert">' + esc(tk.blockers[0].id) + '</span>'
+                    : '') +
+                  (!depInfo.allMet && depInfo.unmet[0]
+                    ? '<span class="meta-sep" aria-hidden="true">·</span><span class="work-sub-warn">' + esc(t('workDetailWaitingDep') + ': ' + depInfo.unmet[0].code) + '</span>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="work-task-card-right">' +
+              '<div class="work-task-badges">' +
+                '<span class="priority-badge priority-' + esc(tk.priority) + '">' + esc(tk.priority) + '</span>' +
+                renderTaskStatusPill(tk.status) +
+                (tk.blocked ? '<span class="blocked-flag" data-blocked-chip="true">' + esc(t('blockedTag')) + '</span>' : '') +
+              '</div>' +
+              '<span class="work-due-label tabular' + (overdue ? ' is-overdue' : '') + '">' + esc(formatTaskDueShort(tk)) + '</span>' +
+            '</div>' +
+          '</button>'
+        );
+      }
+
+      function renderMyWorkGroup(groupKey, label, tasks, allVisibleTasks, extraClass) {
+        return (
+          '<section class="work-group' + (extraClass ? ' ' + extraClass : '') + '" data-work-group="' + esc(groupKey) + '" aria-label="' + esc(label) + '">' +
+            '<div class="work-group-header">' +
+              '<h2 class="work-group-title' + (groupKey === 'overdue' && tasks.length > 0 ? ' is-overdue' : '') + '">' + esc(label) + '</h2>' +
+              '<span class="section-count tabular">' + fmtNum(tasks.length) + '</span>' +
+            '</div>' +
+            (tasks.length > 0
+              ? '<div class="work-card-stack">' +
+                  tasks.map((tk) => renderMyWorkTaskCard(tk, allVisibleTasks, 'mw-tsk')).join('') +
+                '</div>'
+              : '<div class="work-group-empty">' + esc(t('workGroupEmptyUnscheduled')) + '</div>') +
+          '</section>'
+        );
+      }
+
+      function renderMyWorkView(visibleTasks) {
+        const assignedTasks = state.simState === 'empty'
+          ? []
+          : getAssignedTasks(state.tasks, state.role, state.projects);
+        const groups = groupMyWorkTasks(assignedTasks, AS_OF_ISO);
+        const openAssignedCount = groups.overdue.length + groups.today.length + groups.upcoming.length + groups.unscheduled.length;
+        const queue = getNextEligibleTask(assignedTasks, visibleTasks);
+        const subtitle = openAssignedCount === 1
+          ? t('workOpenCountSingle', { count: fmtNum(openAssignedCount) })
+          : t('workOpenCountPlural', { count: fmtNum(openAssignedCount) });
+        const northstar = state.projects.find((p) => p.id === 'prj_northstar');
+        const northstarPct = northstar ? computeProjectProgress(northstar).percent : 50;
+
+        if (assignedTasks.length === 0) {
+          return (
+            '<div class="content-container">' +
+              renderStateBanners() +
+              renderWorkHeader('my_work', subtitle) +
+              '<div class="state-panel">' +
+                '<div class="state-icon">' + ICONS.work + '</div>' +
+                '<h2 class="state-title">' + esc(t('workEmptyAssignedTitle')) + '</h2>' +
+                '<p class="state-desc">' + esc(t('workEmptyAssignedDesc')) + '</p>' +
+                '<div class="state-actions">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-action="set-work-view" data-work-view="all_tasks">' + esc(t('workEmptyAssignedAction')) + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        const nextTask = queue.nextTask;
+        const firstBlocked = queue.blocked[0] || null;
+        const blockedIdLabel = firstBlocked && firstBlocked.blockers && firstBlocked.blockers[0] ? firstBlocked.blockers[0].id : 'BL-021';
+        const waitingDeps = queue.notReady.filter((tk) => !getTaskDependencyInfo(tk, visibleTasks).allMet);
+
+        return (
+          '<div class="content-container">' +
+            renderStateBanners() +
+            renderWorkHeader('my_work', subtitle) +
+            (state.role === 'owner'
+              ? '<div class="work-context-note">' + esc(t('workOwnerMyWorkNote', { count: fmtNum(visibleTasks.length) })) + '</div>'
+              : '') +
+
+            '<div class="work-mywork-layout' + (state.selectedTaskId ? ' has-peek' : '') + '">' +
+              '<div class="work-mywork-main">' +
+                (groups.overdue.length > 0 ? renderMyWorkGroup('overdue', t('workGroupOverdue'), groups.overdue, visibleTasks, '') : '') +
+                (groups.today.length > 0 ? renderMyWorkGroup('today', t('workGroupToday'), groups.today, visibleTasks, '') : '') +
+                (groups.upcoming.length > 0 ? renderMyWorkGroup('upcoming', t('workGroupUpcoming'), groups.upcoming, visibleTasks, '') : '') +
+                renderMyWorkGroup('unscheduled', t('workGroupUnscheduled'), groups.unscheduled, visibleTasks, 'work-group-compact') +
+
+                (groups.completed.length > 0
+                  ? '<div class="work-completed-wrap">' +
+                      '<button type="button" class="text-link-btn" data-action="toggle-work-completed" aria-expanded="' + (state.workShowCompleted ? 'true' : 'false') + '">' +
+                        esc(state.workShowCompleted
+                          ? t('workHideCompleted', { count: fmtNum(groups.completed.length) })
+                          : t('workShowCompleted', { count: fmtNum(groups.completed.length) })) +
+                      '</button>' +
+                      (state.workShowCompleted
+                        ? '<div class="work-card-stack" style="margin-top:10px" data-work-group="completed">' +
+                            groups.completed.map((tk) => renderMyWorkTaskCard(tk, visibleTasks, 'mw-done')).join('') +
+                          '</div>'
+                        : '') +
+                    '</div>'
+                  : '') +
+
+                '<div class="work-scope-footnote">' +
+                  '<span>' + esc(t('workUnassignedExcludedNote')) + '</span>' +
+                  (state.role === 'member'
+                    ? '<span>' + esc(t('workMemberScopeNote', { shown: fmtNum(visibleTasks.length), percent: fmtNum(northstarPct) })) + '</span>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+
+              '<aside class="work-next-panel" aria-label="' + esc(t('workNextActionHeading')) + '">' +
+                '<div class="work-next-head">' +
+                  '<h2 class="work-next-title">' + esc(t('workNextActionHeading')) + '</h2>' +
+                  '<p class="work-next-sub">' + esc(t('workNextActionSub')) + '</p>' +
+                '</div>' +
+
+                (nextTask
+                  ? '<div class="work-next-highlight" data-next-eligible-code="' + esc(nextTask.code) + '">' +
+                      '<div class="meta-inline">' +
+                        '<span class="work-code-mono">' + esc(nextTask.code) + '</span>' +
+                        '<span class="priority-badge priority-' + esc(nextTask.priority) + '">' + esc(nextTask.priority) + '</span>' +
+                        renderTaskStatusPill(nextTask.status) +
+                      '</div>' +
+                      '<div class="work-next-task-name">' + esc(loc(nextTask.title)) + '</div>' +
+                      '<div class="work-next-task-due tabular">' + esc(t('dueLabel') + ' ' + formatTaskDueShort(nextTask)) + '</div>' +
+                      '<button type="button" id="work-open-next-btn" class="btn btn-primary btn-sm work-full-btn" data-action="open-task" data-task-id="' + esc(nextTask.id) + '" data-trigger="#work-open-next-btn">' +
+                        esc(t('workOpenNextTask')) +
+                      '</button>' +
+                    '</div>'
+                  : '<div class="work-next-empty">' + esc(t('workNoEligibleNext')) + '</div>') +
+
+                (firstBlocked
+                  ? '<div class="work-blocker-callout">' +
+                      '<div class="work-blocker-callout-title">' + ICONS.at_risk + '<span>' + esc(t('workRequiredBlockerAlert')) + '</span></div>' +
+                      '<p class="work-blocker-callout-desc">' + esc(t('workRequiredBlockerHint', { code: firstBlocked.code, blockerId: blockedIdLabel })) + '</p>' +
+                      '<button type="button" id="work-open-blocked-btn" class="btn btn-secondary btn-sm work-full-btn" data-action="open-task" data-task-id="' + esc(firstBlocked.id) + '" data-trigger="#work-open-blocked-btn">' +
+                        esc(t('workInspectBlockedTask')) +
+                      '</button>' +
+                    '</div>'
+                  : '') +
+
+                (queue.actionable.length > 0
+                  ? '<div class="work-next-list-block">' +
+                      '<div class="work-next-list-label">' + esc(t('workReadyListHeading')) + '</div>' +
+                      '<ul class="work-next-ul">' +
+                        queue.actionable.map((tk) =>
+                          '<li><button type="button" id="mw-ready-' + esc(tk.id) + '" class="work-mini-link" data-action="open-task" data-task-id="' + esc(tk.id) + '" data-trigger="#mw-ready-' + esc(tk.id) + '">' +
+                            '<span class="work-code-mono">' + esc(tk.code) + '</span> · ' + esc(loc(tk.title)) +
+                          '</button></li>'
+                        ).join('') +
+                      '</ul>' +
+                    '</div>'
+                  : '') +
+
+                (waitingDeps.length > 0
+                  ? '<div class="work-next-list-block">' +
+                      '<div class="work-next-list-label">' + esc(t('workWaitingDepHeading')) + '</div>' +
+                      waitingDeps.map((tk) => {
+                        const dep = getTaskDependencyInfo(tk, visibleTasks).unmet[0];
+                        return '<p class="work-next-note">' + esc(t('workWaitingDepHint', { code: tk.code, depCode: dep ? dep.code : '' })) + '</p>';
+                      }).join('') +
+                    '</div>'
+                  : '') +
+
+                (queue.inReview.length > 0
+                  ? '<div class="work-next-list-block">' +
+                      '<div class="work-next-list-label">' + esc(t('workWaitingReviewHeading')) + '</div>' +
+                      queue.inReview.map((tk) =>
+                        '<div class="work-next-note"><span class="work-code-mono">' + esc(tk.code) + '</span> · ' + esc(t('workWaitingReviewHint')) + '</div>'
+                      ).join('') +
+                    '</div>'
+                  : '') +
+              '</aside>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAllTasksView(visibleTasks) {
+        if (state.simState === 'empty') {
+          return (
+            '<div class="content-container">' +
+              renderStateBanners() +
+              renderWorkHeader('all_tasks', t('workScopedCountPlural', { count: fmtNum(0) })) +
+              '<div class="state-panel">' +
+                '<div class="state-icon">' + ICONS.work + '</div>' +
+                '<h2 class="state-title">' + esc(t('workEmptyAssignedTitle')) + '</h2>' +
+                '<p class="state-desc">' + esc(t('workEmptyAssignedDesc')) + '</p>' +
+                '<div class="state-actions">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-action="set-sim-state" data-state="normal">' + esc(t('returnNormal')) + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        const visibleProjects = getVisibleProjects(state.projects, state.role);
+        const filtered = state.simState === 'no_results'
+          ? []
+          : filterAndSortTasks(
+              state.tasks,
+              {
+                search: state.workSearch,
+                project: state.workProjectFilter,
+                status: state.workStatusFilter,
+                priority: state.workPriorityFilter,
+                assignee: state.workAssigneeFilter,
+                blockedOnly: state.workBlockedOnly,
+                sort: state.workSort
+              },
+              state.projects,
+              state.role,
+              state.lang
+            );
+
+        const hasActiveFilters = Boolean(
+          state.workSearch.trim() ||
+          state.workProjectFilter !== 'all' ||
+          state.workStatusFilter !== 'all' ||
+          state.workPriorityFilter !== 'all' ||
+          state.workAssigneeFilter !== 'all' ||
+          state.workBlockedOnly ||
+          state.simState === 'no_results'
+        );
+
+        const subtitle = hasActiveFilters
+          ? t('workFilteredCount', { shown: fmtNum(filtered.length), total: fmtNum(visibleTasks.length) })
+          : (visibleTasks.length === 1
+              ? t('workScopedCountSingle', { count: fmtNum(visibleTasks.length) })
+              : t('workScopedCountPlural', { count: fmtNum(visibleTasks.length) }));
+
+        return (
+          '<div class="content-container">' +
+            renderStateBanners() +
+            renderWorkHeader('all_tasks', subtitle) +
+
+            '<div class="work-toolbar">' +
+              '<div class="work-toolbar-row">' +
+                '<div class="search-field work-search-field">' +
+                  '<span class="search-icon">' + ICONS.search + '</span>' +
+                  '<label class="sr-only" for="work-search-input">' + esc(t('workSearchPlaceholder')) + '</label>' +
+                  '<input id="work-search-input" type="search" class="input" data-input="work-search" value="' + esc(state.workSearch) + '" placeholder="' + esc(t('workSearchPlaceholder')) + '" />' +
+                  (state.workSearch
+                    ? '<button type="button" class="search-clear" data-action="clear-work-search" aria-label="' + esc(t('clearSearch')) + '">' + ICONS.x + '</button>'
+                    : '') +
+                '</div>' +
+
+                '<select id="work-project-filter" class="select work-select" data-select="work-project" aria-label="' + esc(t('workFilterProject')) + '">' +
+                  '<option value="all">' + esc(t('workFilterAllProjects')) + '</option>' +
+                  visibleProjects.map((p) =>
+                    '<option value="' + esc(p.id) + '"' + (state.workProjectFilter === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'
+                  ).join('') +
+                '</select>' +
+
+                '<select id="work-status-filter" class="select work-select" data-select="work-status" aria-label="' + esc(t('workFilterStatus')) + '">' +
+                  '<option value="all">' + esc(t('workFilterAllStatuses')) + '</option>' +
+                  CANONICAL_TASK_STATUSES.map((st) =>
+                    '<option value="' + esc(st) + '"' + (state.workStatusFilter === st ? ' selected' : '') + '>' + esc(t('taskStatus_' + st)) + '</option>'
+                  ).join('') +
+                '</select>' +
+
+                '<select id="work-priority-filter" class="select work-select" data-select="work-priority" aria-label="' + esc(t('workFilterPriority')) + '">' +
+                  '<option value="all">' + esc(t('workFilterAllPriorities')) + '</option>' +
+                  ['P0', 'P1', 'P2', 'P3'].map((pri) =>
+                    '<option value="' + esc(pri) + '"' + (state.workPriorityFilter === pri ? ' selected' : '') + '>' + esc(t('workPriorityLabel_' + pri)) + '</option>'
+                  ).join('') +
+                '</select>' +
+              '</div>' +
+
+              '<div class="work-toolbar-row work-toolbar-secondary">' +
+                '<select id="work-assignee-filter" class="select work-select" data-select="work-assignee" aria-label="' + esc(t('workFilterAssignee')) + '">' +
+                  '<option value="all"' + (state.workAssigneeFilter === 'all' ? ' selected' : '') + '>' + esc(t('workFilterAllAssignees')) + '</option>' +
+                  '<option value="me"' + (state.workAssigneeFilter === 'me' ? ' selected' : '') + '>' + esc(t('workFilterAssignedToMe')) + '</option>' +
+                  '<option value="unassigned"' + (state.workAssigneeFilter === 'unassigned' ? ' selected' : '') + '>' + esc(t('workFilterUnassigned')) + '</option>' +
+                '</select>' +
+
+                '<select id="work-sort-select" class="select work-select" data-select="work-sort" aria-label="' + esc(t('workSortLabel')) + '">' +
+                  '<option value="priority"' + (state.workSort === 'priority' ? ' selected' : '') + '>' + esc(t('workSortLabel') + ': ' + t('workSortPriority')) + '</option>' +
+                  '<option value="due"' + (state.workSort === 'due' ? ' selected' : '') + '>' + esc(t('workSortLabel') + ': ' + t('workSortDue')) + '</option>' +
+                  '<option value="status"' + (state.workSort === 'status' ? ' selected' : '') + '>' + esc(t('workSortLabel') + ': ' + t('workSortStatus')) + '</option>' +
+                  '<option value="code"' + (state.workSort === 'code' ? ' selected' : '') + '>' + esc(t('workSortLabel') + ': ' + t('workSortCode')) + '</option>' +
+                '</select>' +
+
+                '<button type="button" id="work-blocked-toggle" class="btn btn-secondary btn-sm work-filter-chip' + (state.workBlockedOnly ? ' is-active' : '') + '" data-action="toggle-work-blocked" aria-pressed="' + (state.workBlockedOnly ? 'true' : 'false') + '">' +
+                  esc(t('workFilterBlockedOnly')) +
+                '</button>' +
+
+                (hasActiveFilters
+                  ? '<button type="button" id="work-reset-filters-btn" class="text-link-btn" data-action="reset-work-filters">' + esc(t('workResetFilters')) + '</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+
+            (filtered.length === 0
+              ? '<div class="state-panel">' +
+                  '<div class="state-icon">' + ICONS.search + '</div>' +
+                  '<h2 class="state-title">' + esc(t('workNoMatchingTasksTitle')) + '</h2>' +
+                  '<p class="state-desc">' + esc(t('workNoMatchingTasksDesc')) + '</p>' +
+                  '<div class="state-actions">' +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-action="reset-work-filters">' + esc(t('workResetFilters')) + '</button>' +
+                  '</div>' +
+                '</div>'
+              : '<div class="work-table-wrap">' +
+                  '<table class="work-table" aria-label="' + esc(t('workTabAllTasks')) + '">' +
+                    '<thead>' +
+                      '<tr>' +
+                        '<th>' + esc(t('workColTask')) + '</th>' +
+                        '<th>' + esc(t('workColAssignee')) + '</th>' +
+                        '<th>' + esc(t('workColPriority')) + '</th>' +
+                        '<th>' + esc(t('workColStatus')) + '</th>' +
+                        '<th class="num">' + esc(t('workColDue')) + '</th>' +
+                      '</tr>' +
+                    '</thead>' +
+                    '<tbody>' +
+                      filtered.map((tk) => {
+                        const prj = state.projects.find((p) => p.id === tk.projectId && isProjectAuthorized(p, state.role));
+                        const actor = getActorById(tk.assigneeId);
+                        const depInfo = getTaskDependencyInfo(tk, visibleTasks);
+                        const overdue = isTaskOverdue(tk);
+                        const isSelected = state.selectedTaskId === tk.id;
+                        const rowBtnId = 'at-row-' + tk.id;
+                        const isClosed = CLOSED_TASK_STATUSES.includes(tk.status);
+
+                        return (
+                          '<tr class="work-tr' + (isSelected ? ' is-selected' : '') + '" data-task-id="' + esc(tk.id) + '" data-task-code="' + esc(tk.code) + '">' +
+                            '<td>' +
+                              '<button type="button" id="' + esc(rowBtnId) + '" class="work-row-trigger" data-action="open-task" data-task-id="' + esc(tk.id) + '" data-trigger="#' + esc(rowBtnId) + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '">' +
+                                renderTaskStatusGlyph(tk) +
+                                '<span class="work-code-mono work-table-code">' + esc(tk.code) + '</span>' +
+                                '<span class="work-row-text">' +
+                                  '<span class="work-row-title' + (isClosed ? ' task-done-text' : '') + '">' + esc(loc(tk.title)) + '</span>' +
+                                  '<span class="work-row-sub">' +
+                                    esc(prj ? prj.name : '') +
+                                    (tk.blocked ? ' · ' + esc(t('workDetailBlockerHeading')) : '') +
+                                    (!depInfo.allMet && depInfo.unmet[0] ? ' · ' + esc(t('workDetailWaitingDep') + ' ' + depInfo.unmet[0].code) : '') +
+                                  '</span>' +
+                                '</span>' +
+                              '</button>' +
+                            '</td>' +
+                            '<td>' +
+                              '<span class="work-assignee-cell">' +
+                                '<span class="work-mini-avatar' + (!actor ? ' is-unassigned' : '') + '" aria-hidden="true">' + esc(actor ? actor.initials : 'U') + '</span>' +
+                                '<span>' + esc(actor ? actor.shortName : t('workUnassignedLabel')) + '</span>' +
+                              '</span>' +
+                            '</td>' +
+                            '<td><span class="priority-badge priority-' + esc(tk.priority) + '">' + esc(tk.priority) + '</span></td>' +
+                            '<td>' +
+                              '<div class="work-status-cell">' +
+                                renderTaskStatusPill(tk.status) +
+                                (tk.blocked ? '<span class="blocked-flag" data-blocked-chip="true">' + esc(t('blockedTag')) + '</span>' : '') +
+                              '</div>' +
+                            '</td>' +
+                            '<td class="num"><span class="work-due-label tabular' + (overdue ? ' is-overdue' : '') + '">' + esc(formatTaskDueShort(tk)) + '</span></td>' +
+                          '</tr>'
+                        );
+                      }).join('') +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
+
+                '<div class="work-mobile-list" aria-label="' + esc(t('workTabAllTasks')) + '">' +
+                  filtered.map((tk) => renderMyWorkTaskCard(tk, visibleTasks, 'at-mob')).join('') +
+                '</div>') +
+          '</div>'
+        );
+      }
+
+      function renderWorkWorkspace() {
+        const visibleTasks = getVisibleTasks(state.tasks, state.role, state.projects);
+
+        if (state.selectedTaskId && state.taskDetailMode === 'full') {
+          return renderTaskFullDetailPage(visibleTasks);
+        }
+
+        if (state.workView === 'all_tasks') {
+          return renderAllTasksView(visibleTasks);
+        }
+        return renderMyWorkView(visibleTasks);
+      }
+
+      /* ==============================================================
          10. CONTEXTUAL PROJECT DETAIL DRAWER / PANEL
          ============================================================== */
       function isDetailOverlayMode() {
@@ -5670,6 +7850,9 @@
       }
 
       function renderDetailPanel() {
+        if (state.selectedTaskId && !state.selectedProjectId) {
+          return renderTaskDetailPanel();
+        }
         if (!state.selectedProjectId) return '';
         const project = state.projects.find((p) => p.id === state.selectedProjectId);
         if (!project) return '';
@@ -5856,6 +8039,12 @@
 
           '<div class="detail-section">' +
             '<div class="detail-section-label">' + esc(t('detailUpdatesHeading')) + '</div>' +
+            (function () {
+              const linkedCount = getVisibleTasks(state.tasks, state.role, state.projects).filter((tk) => tk.projectId === project.id).length;
+              return linkedCount > 0
+                ? '<div><button type="button" class="btn btn-secondary btn-sm" data-action="open-project-tasks" data-project-id="' + esc(project.id) + '">' + esc(t('workViewProjectTasks', { count: fmtNum(linkedCount) })) + '</button></div>'
+                : '';
+            })() +
             '<form data-form="project-update" data-project-id="' + esc(project.id) + '" style="display:flex;flex-direction:column;gap:8px" novalidate>' +
               '<label class="sr-only" for="detail-update-input">' + esc(t('addUpdatePlaceholder')) + '</label>' +
               '<textarea id="detail-update-input" class="textarea" name="update" style="min-height:60px" placeholder="' + esc(t('addUpdatePlaceholder')) + '">' + esc(state.detailUpdateDraft) + '</textarea>' +
@@ -5883,6 +8072,329 @@
                 );
               }).join('') +
             '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ==============================================================
+         10B. UI-06: CONTEXTUAL TASK DETAIL (PEEK DRAWER & FULL DETAIL)
+         Read-only Batch A detail; mutations deferred to Batches B–C.
+         ============================================================== */
+      function renderTaskReadOnlySections(task, project, visibleTasks, isFullMode) {
+        const actor = getActorById(task.assigneeId);
+        const reviewer = getActorById(task.reviewerId);
+        const prog = project ? computeProjectProgress(project) : { basis: 'unknown', percent: null };
+        const milestone = project && task.milestoneId && Array.isArray(project.milestones)
+          ? project.milestones.find((m) => m.id === task.milestoneId)
+          : null;
+        const depInfo = getTaskDependencyInfo(task, visibleTasks);
+        const downstream = visibleTasks.filter((other) => Array.isArray(other.dependsOn) && other.dependsOn.includes(task.id));
+        const activeBlockers = Array.isArray(task.blockers) ? task.blockers.filter((b) => !b.resolved) : [];
+        const criteria = Array.isArray(task.criteria) ? task.criteria : [];
+        const evidence = Array.isArray(task.evidence) ? task.evidence : [];
+        const overdue = isTaskOverdue(task);
+
+        let milestoneNote = t('workDetailMilestoneUnknownNote');
+        if (prog.basis === 'milestone_points' && prog.percent !== null) {
+          milestoneNote = t('workDetailMilestoneNote', { project: project ? project.name : '', percent: fmtNum(prog.percent) });
+        } else if (prog.basis === 'retainer_kpi') {
+          milestoneNote = t('workDetailMilestoneRetainerNote');
+        }
+
+        const reviewSummary = task.status === 'in_review' && task.reviewRequestId && reviewer
+          ? t('workDetailReviewPending', { reqId: task.reviewRequestId, reviewer: reviewer.name })
+          : task.status === 'done'
+            ? t('workDetailReviewDone')
+            : reviewer
+              ? t('workDetailReviewNotStarted')
+              : t('workDetailReviewNone');
+
+        const mainContent =
+          '<div class="detail-section">' +
+            '<div class="work-detail-status-strip">' +
+              renderTaskStatusPill(task.status) +
+              (task.blocked ? '<span class="blocked-flag" data-blocked-chip="true">' + esc(t('blockedTag')) + '</span>' : '') +
+              '<span class="priority-badge priority-' + esc(task.priority) + '">' + esc(t('workPriorityLabel_' + task.priority)) + '</span>' +
+            '</div>' +
+            (task.blocked
+              ? '<div class="work-detail-inline-note">' + esc(t('workTaskStatusBannerBlocked', { status: t('taskStatus_' + task.status) })) + '</div>'
+              : '') +
+          '</div>' +
+
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">' + esc(t('workDetailOutcome')) + '</div>' +
+            '<p class="work-detail-desc">' + esc(loc(task.note)) + '</p>' +
+          '</div>' +
+
+          (activeBlockers.length > 0
+            ? '<div class="detail-section">' +
+                '<div class="detail-section-label">' + esc(t('workDetailBlockerHeading')) + '</div>' +
+                activeBlockers.map((b) =>
+                  '<div class="work-detail-alert work-detail-alert-amber" data-blocker-id="' + esc(b.id) + '">' +
+                    '<div class="work-detail-alert-head">' + ICONS.at_risk + '<span>' + esc(t('workDetailBlockerHeading') + ' · ' + b.id) + '</span></div>' +
+                    '<div class="work-detail-alert-title">' + esc(loc(b.title)) + '</div>' +
+                    '<p class="work-detail-alert-body">' + esc(loc(b.detail)) + '</p>' +
+                    '<div class="work-detail-alert-meta">' + esc(t('workDetailBlockerGate')) + '</div>' +
+                    '<div class="work-detail-alert-meta">' + esc(t('workDetailBlockerRedaction')) + '</div>' +
+                  '</div>'
+                ).join('') +
+                '<div class="row-actions">' +
+                  '<button type="button" class="btn btn-deferred btn-sm" data-action="deferred-action" data-deferred-action="resolveBlocker" aria-label="' + esc(t('resolveBlocker') + ' (' + t('deferredTag') + ')') + '">' +
+                    esc(t('resolveBlocker')) + ' · ' + esc(t('deferredTag')) +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            : '') +
+
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">' + esc(t('workDetailDepsHeading')) + '</div>' +
+            (depInfo.hasDeps
+              ? '<div class="work-dep-list">' +
+                  depInfo.unmet.map((pred) =>
+                    '<div class="work-detail-alert work-detail-alert-amber">' +
+                      '<div class="work-detail-alert-head">' + ICONS.at_risk + '<span>' + esc(t('workDetailWaitingDep')) + '</span></div>' +
+                      '<p class="work-detail-alert-body">' + esc(t('workDetailDepUnmet', { code: pred.code, status: pred.status && pred.status !== 'unknown' ? t('taskStatus_' + pred.status) : pred.status })) + '</p>' +
+                      (visibleTasks.some((vt) => vt.id === pred.id)
+                        ? '<button type="button" class="btn btn-secondary btn-sm" data-action="open-task" data-task-id="' + esc(pred.id) + '">' + esc(t('workOpenTask') + ' · ' + pred.code) + '</button>'
+                        : '') +
+                    '</div>'
+                  ).join('') +
+                  depInfo.met.map((pred) =>
+                    '<div class="work-dep-met">' +
+                      '<span>' + esc(t('workDetailDepMet', { code: pred.code })) + '</span>' +
+                    '</div>'
+                  ).join('') +
+                '</div>'
+              : '<div class="work-muted-note">' + esc(t('workDetailNoDeps')) + '</div>') +
+            (downstream.length > 0
+              ? '<div class="work-downstream-box">' +
+                  '<div class="kv-label">' + esc(t('workDetailBlocksHeading')) + '</div>' +
+                  '<div class="work-downstream-links">' +
+                    downstream.map((d) =>
+                      '<button type="button" class="btn btn-secondary btn-sm" data-action="open-task" data-task-id="' + esc(d.id) + '">' +
+                        '<span class="work-code-mono">' + esc(d.code) + '</span> · ' + esc(loc(d.title)) +
+                      '</button>'
+                    ).join('') +
+                  '</div>' +
+                '</div>'
+              : '') +
+          '</div>' +
+
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">' + esc(t('workDetailCriteriaHeading')) + '</div>' +
+            '<ul class="work-criteria-list">' +
+              criteria.map((c) =>
+                '<li class="work-criteria-item' + (c.met ? ' is-met' : '') + '">' +
+                  '<span class="work-criteria-glyph" aria-hidden="true">' + (c.met ? ICONS.checkSmall : '') + '</span>' +
+                  '<span class="work-criteria-text">' + esc(loc(c.text)) + '</span>' +
+                  '<span class="work-criteria-state">' + esc(c.met ? t('workDetailCriteriaMet') : t('workDetailCriteriaPending')) + '</span>' +
+                '</li>'
+              ).join('') +
+            '</ul>' +
+            '<div class="work-muted-note">' + esc(t('workDetailCriteriaNote')) + '</div>' +
+          '</div>' +
+
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">' + esc(t('workDetailEvidenceHeading')) + '</div>' +
+            (evidence.length > 0
+              ? '<div class="work-evidence-list">' +
+                  evidence.map((ev) =>
+                    '<div class="work-evidence-item">' +
+                      '<div>' +
+                        '<div class="work-evidence-name">' + esc(ev.name) + '</div>' +
+                        '<div class="work-evidence-id work-code-mono">' + esc(ev.id) + '</div>' +
+                      '</div>' +
+                      '<span class="work-status-pill ' + (ev.state === 'available' ? 'work-status-done' : 'work-status-canceled') + '">' +
+                        esc(ev.state === 'available' ? t('workDetailEvidenceAvailable') : t('workDetailEvidenceFailed')) +
+                      '</span>' +
+                    '</div>'
+                  ).join('') +
+                '</div>'
+              : '<div class="work-muted-note">' + esc(t('workDetailEvidenceNone')) + '</div>') +
+          '</div>' +
+
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">' + esc(t('workDetailReviewHeading')) + '</div>' +
+            '<div class="work-review-box">' +
+              '<p class="work-review-text">' + esc(reviewSummary) + '</p>' +
+              (task.reviewRequired
+                ? '<div class="work-muted-note">' + esc(t('workDetailReviewNoSelf')) + '</div>'
+                : '') +
+            '</div>' +
+            '<div class="row-actions">' +
+              '<button type="button" class="btn btn-deferred btn-sm" data-action="deferred-action" data-deferred-action="submitForReview" aria-label="' + esc(t('submitForReview') + ' (' + t('deferredTag') + ')') + '">' +
+                esc(t('submitForReview')) + ' · ' + esc(t('deferredTag')) +
+              '</button>' +
+              '<button type="button" class="btn btn-deferred btn-sm" data-action="deferred-action" data-deferred-action="workAttachEvidenceDeferred" aria-label="' + esc(t('workAttachEvidenceDeferred') + ' (' + t('deferredTag') + ')') + '">' +
+                esc(t('workAttachEvidenceDeferred')) + ' · ' + esc(t('deferredTag')) +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        const propertiesCard =
+          '<div class="' + (isFullMode ? 'work-full-props-card' : 'detail-section') + '">' +
+            '<div class="detail-section-label">' + esc(t('workDetailProperties')) + '</div>' +
+            '<div class="kv-grid">' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailStableId')) + '</div>' +
+                '<div class="kv-val work-code-mono">' + esc(task.code) + ' · r' + fmtNum(task.revision || 1) + '</div>' +
+                '<div class="work-muted-note work-code-mono">' + esc(task.id) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailProject')) + '</div>' +
+                (project
+                  ? '<div class="kv-val"><button type="button" class="text-link-btn" data-action="open-project" data-project-id="' + esc(project.id) + '">' + esc(project.name) + '</button></div>'
+                  : '<div class="kv-val">—</div>') +
+              '</div>' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailAssignee')) + '</div>' +
+                '<div class="kv-val">' + esc(actor ? actor.name : t('workUnassignedLabel')) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailReviewer')) + '</div>' +
+                '<div class="kv-val">' + esc(reviewer ? reviewer.name : '—') + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailPriority')) + '</div>' +
+                '<div class="kv-val">' + esc(t('workPriorityLabel_' + task.priority)) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="kv-label">' + esc(t('workDetailDueDate')) + '</div>' +
+                '<div class="kv-val tabular' + (overdue ? ' is-overdue' : '') + '">' + esc(task.dueIso ? fmtDate(task.dueIso, true) : t('workUnscheduledLabel')) + '</div>' +
+              '</div>' +
+              '<div style="grid-column:1 / -1">' +
+                '<div class="kv-label">' + esc(t('workDetailMilestone')) + '</div>' +
+                '<div class="kv-val">' + esc(milestone ? loc(milestone.name) : t('workDetailNoMilestone')) + '</div>' +
+                '<div class="work-muted-note" style="margin-top:4px">' + esc(milestoneNote) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        if (isFullMode) {
+          return (
+            '<div class="work-full-grid">' +
+              '<div class="work-full-main">' + mainContent + '</div>' +
+              '<aside class="work-full-side" aria-label="' + esc(t('workDetailProperties')) + '">' + propertiesCard + '</aside>' +
+            '</div>'
+          );
+        }
+
+        return (
+          propertiesCard +
+          mainContent +
+          '<div class="detail-section">' +
+            '<div class="work-readonly-banner">' + esc(t('workDetailReadOnlyBanner')) + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderTaskDetailPanel() {
+        if (!state.selectedTaskId || state.taskDetailMode === 'full') return '';
+        const task = state.tasks.find((tk) => tk.id === state.selectedTaskId);
+        if (!task) return '';
+
+        const authorized = isTaskAuthorized(task, state.role, state.projects);
+        const project = authorized ? state.projects.find((p) => p.id === task.projectId) : null;
+        const visibleTasks = authorized ? getVisibleTasks(state.tasks, state.role, state.projects) : [];
+        const overlay = isDetailOverlayMode();
+        const roleAttr = overlay ? 'role="dialog" aria-modal="true" data-focus-trap="true"' : 'role="region"';
+        const panelClass = overlay ? 'detail-panel is-overlay-dialog work-task-drawer' : 'detail-panel is-docked-region work-task-drawer';
+
+        // Fail-closed security invariant: never expose restricted task title, code, or project name.
+        const panelAriaLabel = authorized ? (task.code + ' ' + loc(task.title)) : t('workRestrictedTaskTitle');
+
+        return (
+          '<div class="drawer-scrim is-open" data-action="close-detail" aria-hidden="true"></div>' +
+          '<aside id="detail-panel-root" class="' + panelClass + '" ' + roleAttr + ' aria-label="' + esc(panelAriaLabel) + '" data-detail-kind="task">' +
+            '<div class="detail-header">' +
+              '<div style="display:flex;align-items:center;gap:8px;min-width:0">' +
+                '<button type="button" id="detail-back-btn" class="detail-back-btn" data-action="close-detail" aria-label="' + esc(t('backToList')) + '">' +
+                  ICONS.chevronLeft +
+                  '<span>' + esc(t('backToList')) + '</span>' +
+                '</button>' +
+                (authorized
+                  ? '<div style="min-width:0">' +
+                      '<div class="work-drawer-title">' + esc(loc(task.title)) + '</div>' +
+                      '<div class="work-drawer-sub"><span class="work-code-mono">' + esc(task.code) + '</span>' + (project ? ' · ' + esc(project.name) : '') + '</div>' +
+                    '</div>'
+                  : '<div style="min-width:0">' +
+                      '<div class="work-drawer-title">' + esc(t('workRestrictedTaskTitle')) + '</div>' +
+                    '</div>') +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">' +
+                (authorized
+                  ? '<button type="button" id="task-expand-full-btn" class="btn btn-secondary btn-sm work-expand-btn" data-action="set-task-detail-mode" data-mode="full">' +
+                      esc(t('workExpandFullDetail')) +
+                    '</button>'
+                  : '') +
+                '<button type="button" id="detail-close-btn" class="icon-btn detail-close-desktop" data-action="close-detail" aria-label="' + esc(t('closePanel')) + '" title="' + esc(t('closePanel')) + ' (Esc)">' +
+                  ICONS.x +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-body">' +
+              (!authorized
+                ? '<div class="state-panel">' +
+                    '<div class="state-icon">' + ICONS.lock + '</div>' +
+                    '<h2 class="state-title">' + esc(t('workRestrictedTaskTitle')) + '</h2>' +
+                    '<p class="state-desc">' + esc(t('workRestrictedTaskDesc')) + '</p>' +
+                    '<div class="state-actions">' +
+                      '<button type="button" class="btn btn-primary btn-sm" data-action="set-role" data-role="owner">' + esc(t('switchToOwner')) + '</button>' +
+                      '<button type="button" class="btn btn-secondary btn-sm" data-action="close-detail">' + esc(t('closePanel')) + '</button>' +
+                    '</div>' +
+                  '</div>'
+                : renderTaskReadOnlySections(task, project, visibleTasks, false)) +
+            '</div>' +
+          '</aside>'
+        );
+      }
+
+      function renderTaskFullDetailPage(visibleTasks) {
+        const task = state.tasks.find((tk) => tk.id === state.selectedTaskId);
+        const backLabel = state.workView === 'all_tasks' ? t('workBackToAllTasks') : t('workBackToMyWork');
+
+        if (!task || !isTaskAuthorized(task, state.role, state.projects)) {
+          return (
+            '<div class="content-container">' +
+              renderStateBanners() +
+              '<div class="state-panel">' +
+                '<div class="state-icon">' + ICONS.lock + '</div>' +
+                '<h2 class="state-title">' + esc(t('workRestrictedTaskTitle')) + '</h2>' +
+                '<p class="state-desc">' + esc(t('workRestrictedTaskDesc')) + '</p>' +
+                '<div class="state-actions">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-action="close-detail">' + esc(backLabel) + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        const project = state.projects.find((p) => p.id === task.projectId);
+
+        return (
+          '<div class="content-container work-full-page" data-detail-kind="task-full" data-task-id="' + esc(task.id) + '">' +
+            renderStateBanners() +
+            '<div class="work-full-topbar">' +
+              '<button type="button" id="task-full-back-btn" class="btn btn-secondary btn-sm" data-action="close-detail">' +
+                ICONS.chevronLeft +
+                '<span>' + esc(backLabel) + '</span>' +
+              '</button>' +
+              '<button type="button" id="task-full-peek-btn" class="btn btn-secondary btn-sm work-peek-toggle-btn" data-action="set-task-detail-mode" data-mode="peek">' +
+                esc(t('workCollapseToPeek')) +
+              '</button>' +
+            '</div>' +
+            '<div class="page-header-row">' +
+              '<div class="page-header-text">' +
+                '<div class="page-meta-strip">' +
+                  '<span class="work-code-mono">' + esc(task.code) + '</span>' +
+                  (project ? '<span class="meta-sep" aria-hidden="true">·</span><span>' + esc(project.name) + '</span>' : '') +
+                  '<span class="meta-sep" aria-hidden="true">·</span>' +
+                  '<span>' + esc(t('workDetailSubtitle')) + '</span>' +
+                '</div>' +
+                '<h1 class="page-heading">' + esc(loc(task.title)) + '</h1>' +
+              '</div>' +
+            '</div>' +
+            renderTaskReadOnlySections(task, project, visibleTasks, true) +
           '</div>'
         );
       }
@@ -5970,7 +8482,9 @@
         const title = isAction
           ? t('deferredActionTitle', { action: t(state.deferredActionKey) })
           : t('deferredModalTitle', { module: t(state.deferredModuleKey) });
-        const desc = isAction ? t('deferredActionDesc') : t('deferredModalDesc');
+        const desc = isAction
+          ? (String(state.deferredActionKey).startsWith('work') ? t('workDeferredActionNotice') : t('deferredActionDesc'))
+          : t('deferredModalDesc');
 
         return (
           '<div class="modal-backdrop" data-action="close-modals">' +
@@ -6053,6 +8567,9 @@
       function renderMainWorkspace() {
         if (state.simState === 'loading') return renderLoadingSkeleton();
         if (state.simState === 'access_denied') return renderAccessDeniedState();
+        if (state.screen === 'work') {
+          return renderWorkWorkspace();
+        }
         if (state.simState === 'empty') return renderEmptyWorkspaceState();
 
         if (state.screen === 'projects') {
@@ -6075,13 +8592,15 @@
 
         document.documentElement.lang = state.lang === 'id' ? 'id' : 'en';
 
+        const hasDetailOpen = Boolean(state.selectedProjectId || (state.selectedTaskId && state.taskDetailMode !== 'full'));
+
         root.innerHTML =
           (state.tabletNavOpen ? '<div class="drawer-scrim is-open" style="z-index:60" data-action="close-tablet-nav" aria-hidden="true"></div>' : '') +
           renderSidebar() +
           '<div class="main-column">' +
             renderHeader() +
             renderProtoBar() +
-            '<div class="workspace-body' + (state.selectedProjectId ? ' has-detail-open' : '') + '">' +
+            '<div class="workspace-body' + (hasDetailOpen ? ' has-detail-open' : '') + '">' +
               '<main class="main-scroll" tabindex="-1">' +
                 renderMainWorkspace() +
               '</main>' +
@@ -6208,6 +8727,8 @@
         const restoreSelector = state.lastTriggerSelector;
         const savedScroll = state.savedMainScrollTop;
         state.selectedProjectId = null;
+        state.selectedTaskId = null;
+        state.taskDetailMode = 'peek';
         state.detailUpdateDraft = '';
         state.detailUpdateError = '';
         state.savedMainScrollTop = null;
@@ -6250,7 +8771,7 @@
           restoreFocusToSelector('[data-action="toggle-tablet-nav"]');
           return;
         }
-        if (state.selectedProjectId) {
+        if (state.selectedProjectId || state.selectedTaskId) {
           closeDetailAndRestoreFocus();
         }
       }
@@ -6281,7 +8802,11 @@
         switch (action) {
           case 'nav': {
             const nextScreen = actionEl.getAttribute('data-screen');
-            if (nextScreen === 'overview' || nextScreen === 'projects') {
+            if (nextScreen === 'overview' || nextScreen === 'projects' || nextScreen === 'work') {
+              if (nextScreen !== 'work' && state.selectedTaskId && state.taskDetailMode === 'full') {
+                state.selectedTaskId = null;
+                state.taskDetailMode = 'peek';
+              }
               state.screen = nextScreen;
               state.tabletNavOpen = false;
               state.mobileControlsOpen = false;
@@ -6289,6 +8814,93 @@
             }
             break;
           }
+          case 'set-work-view': {
+            const nextWorkView = actionEl.getAttribute('data-work-view');
+            if (nextWorkView === 'my_work' || nextWorkView === 'all_tasks') {
+              state.workView = nextWorkView;
+              state.taskDetailMode = 'peek';
+              render({ resetScroll: true });
+            }
+            break;
+          }
+          case 'open-task': {
+            const tid = actionEl.getAttribute('data-task-id');
+            const trigger = actionEl.getAttribute('data-trigger');
+            if (tid) {
+              const mainEl = document.querySelector('.main-scroll');
+              if (!state.selectedProjectId && !state.selectedTaskId && mainEl) {
+                state.savedMainScrollTop = mainEl.scrollTop;
+              }
+              state.selectedProjectId = null;
+              state.selectedTaskId = tid;
+              if (trigger) {
+                state.lastTriggerSelector = trigger;
+              } else if (!state.lastTriggerSelector) {
+                state.lastTriggerSelector = captureTriggerSelector(actionEl);
+              }
+              render({ skipFocusRestore: isDetailOverlayMode() || state.taskDetailMode === 'full' });
+              if (state.taskDetailMode !== 'full' && isDetailOverlayMode()) {
+                setTimeout(focusOverlayDetailInitial, 0);
+              }
+            }
+            break;
+          }
+          case 'set-task-detail-mode': {
+            const mode = actionEl.getAttribute('data-mode');
+            if (mode === 'full' || mode === 'peek') {
+              state.taskDetailMode = mode;
+              if (mode === 'full' && state.screen !== 'work') {
+                state.screen = 'work';
+              }
+              render({ skipFocusRestore: true });
+              if (mode === 'full') {
+                setTimeout(() => {
+                  const backBtn = document.getElementById('task-full-back-btn');
+                  if (backBtn) backBtn.focus({ preventScroll: true });
+                }, 0);
+              } else if (isDetailOverlayMode()) {
+                setTimeout(focusOverlayDetailInitial, 0);
+              }
+            }
+            break;
+          }
+          case 'open-project-tasks': {
+            const pid = actionEl.getAttribute('data-project-id');
+            if (pid) {
+              state.selectedProjectId = null;
+              state.selectedTaskId = null;
+              state.taskDetailMode = 'peek';
+              state.screen = 'work';
+              state.workView = 'all_tasks';
+              state.workProjectFilter = pid;
+              render({ resetScroll: true });
+            }
+            break;
+          }
+          case 'clear-work-search':
+            state.workSearch = '';
+            if (state.simState === 'no_results') state.simState = 'normal';
+            render();
+            break;
+          case 'reset-work-filters':
+            state.workSearch = '';
+            state.workProjectFilter = 'all';
+            state.workStatusFilter = 'all';
+            state.workPriorityFilter = 'all';
+            state.workAssigneeFilter = 'all';
+            state.workBlockedOnly = false;
+            if (state.simState === 'no_results') state.simState = 'normal';
+            render();
+            break;
+          case 'toggle-work-blocked':
+            state.workBlockedOnly = !state.workBlockedOnly;
+            if (state.simState === 'no_results') state.simState = 'normal';
+            render();
+            break;
+          case 'toggle-work-completed':
+            state.workShowCompleted = !state.workShowCompleted;
+            render();
+            break;
           case 'toggle-sidebar':
             state.sidebarCollapsed = !state.sidebarCollapsed;
             render();
@@ -6374,9 +8986,11 @@
             const trigger = actionEl.getAttribute('data-trigger');
             if (pid) {
               const mainEl = document.querySelector('.main-scroll');
-              if (!state.selectedProjectId && mainEl) {
+              if (!state.selectedProjectId && !state.selectedTaskId && mainEl) {
                 state.savedMainScrollTop = mainEl.scrollTop;
               }
+              state.selectedTaskId = null;
+              state.taskDetailMode = 'peek';
               state.selectedProjectId = pid;
               state.lastTriggerSelector = trigger || captureTriggerSelector(actionEl);
               state.detailUpdateDraft = '';
@@ -6469,6 +9083,10 @@
           state.search = target.value;
           if (state.simState === 'no_results') state.simState = 'normal';
           render();
+        } else if (target.getAttribute('data-input') === 'work-search') {
+          state.workSearch = target.value;
+          if (state.simState === 'no_results') state.simState = 'normal';
+          render();
         } else if (target.id === 'daily-checkin-input') {
           state.checkinDraft = target.value;
           if (state.checkinError) {
@@ -6502,6 +9120,25 @@
         } else if (kind === 'health') {
           state.healthFilter = target.value;
           if (state.simState === 'no_results') state.simState = 'normal';
+          render();
+        } else if (kind === 'work-project') {
+          state.workProjectFilter = target.value;
+          if (state.simState === 'no_results') state.simState = 'normal';
+          render();
+        } else if (kind === 'work-status') {
+          state.workStatusFilter = target.value;
+          if (state.simState === 'no_results') state.simState = 'normal';
+          render();
+        } else if (kind === 'work-priority') {
+          state.workPriorityFilter = target.value;
+          if (state.simState === 'no_results') state.simState = 'normal';
+          render();
+        } else if (kind === 'work-assignee') {
+          state.workAssigneeFilter = target.value;
+          if (state.simState === 'no_results') state.simState = 'normal';
+          render();
+        } else if (kind === 'work-sort') {
+          state.workSort = target.value;
           render();
         } else if (kind === 'sim-state') {
           state.simState = target.value;
@@ -6610,7 +9247,7 @@
           if (getActiveFocusTrapContainer()) return;
           const tag = document.activeElement ? document.activeElement.tagName : '';
           if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-            const searchInput = document.getElementById('project-search-input');
+            const searchInput = document.getElementById('project-search-input') || document.getElementById('work-search-input');
             if (searchInput) {
               event.preventDefault();
               searchInput.focus();
@@ -6626,7 +9263,7 @@
         const nextOverlayState = isDetailOverlayMode();
         if (nextOverlayState !== lastOverlayState) {
           lastOverlayState = nextOverlayState;
-          if (state.selectedProjectId) {
+          if (state.selectedProjectId || state.selectedTaskId) {
             render();
           }
         }

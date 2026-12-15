@@ -1,0 +1,12 @@
+✔ Rev 2.1: sanitizeStateForRole clears search, teamFilter, healthFilter, and createDraft on role switch (1.465248ms)
+✔ Rev 2.1: INITIAL_PROJECTS uses canonical Spec 02 lifecycle values (no retainer/closing/discovery) (0.318321ms)
+✔ Rev 2.1: createProjectRecord defaults to canonical draft lifecycle and supports completed/canceled (0.934018ms)
+✔ Rev 2.1: I18N includes new singular/plural, stale stamp, and canonical lifecycle keys with EN/ID parity (2.610939ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.705698
